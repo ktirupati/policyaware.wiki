@@ -1,0 +1,87 @@
+# CLI Reference
+
+The `policyaware` CLI helps developers test policies, explain decisions, classify risk, validate tool governance, run evals, and inspect audit data.
+
+## Policy Commands
+
+Validate a YAML policy:
+
+```bash
+policyaware policy validate examples/policies/basic.yaml
+```
+
+Run a basic policy test:
+
+```bash
+policyaware policy test examples/policies/basic.yaml
+```
+
+Explain a policy decision:
+
+```bash
+policyaware policy explain examples/policies/basic.yaml \
+  --prompt "Email jane@example.com about the claim"
+```
+
+## Risk Classification
+
+```bash
+policyaware risk classify "Summarize this patient diagnosis" --domain healthcare
+```
+
+## Tool Governance
+
+```bash
+policyaware tools check examples/policies/tool-governance.yaml \
+  --agent code_assistant \
+  --connector github \
+  --action create_pr \
+  --role developer
+```
+
+## Evaluation
+
+```bash
+policyaware eval run examples/evals/executable_governance_cases.yaml \
+  --policy-file examples/policies/basic.yaml
+```
+
+## Audit
+
+Create an audit bundle:
+
+```bash
+policyaware audit bundle .policyaware/traces.jsonl --output audit_bundle
+```
+
+Replay a trace:
+
+```bash
+policyaware audit replay .policyaware/traces.jsonl --trace-id trc_example
+```
+
+Create an HTML trace viewer:
+
+```bash
+policyaware audit view .policyaware/traces.jsonl --output trace-viewer.html
+```
+
+## Observability
+
+Prometheus text output:
+
+```bash
+policyaware observability prometheus .policyaware/traces.jsonl
+```
+
+OpenTelemetry-shaped JSON:
+
+```bash
+policyaware observability otel-json .policyaware/traces.jsonl
+```
+
+## Local Simulation
+
+```bash
+policyaware dev simulate examples/policies/basic.yaml
+```
