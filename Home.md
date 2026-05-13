@@ -4,27 +4,25 @@ PolicyAware AI Gateway is an open-source governance and control plane for enterp
 
 It enforces organizational, security, privacy, compliance, cost, routing, and tool-use policies before requests reach models or tools, then evaluates outputs for safety, quality, compliance, and auditability.
 
-## What PolicyAware Does
-
-- Deny-by-default policy enforcement for prompts, request context, model calls, and tool calls.
-- PII, PHI, secrets, and sensitive-data detection with redaction support.
-- Risk-tier classification for low, medium, high, and critical AI requests.
-- Model routing across local, OpenAI-compatible, Azure OpenAI, Anthropic, Bedrock, Vertex AI, Ollama, and vLLM-style providers.
-- MCP and tool governance for connector-level and action-level permissions.
-- Runtime evaluations for sensitive-data leakage, citation requirements, and policy consistency.
-- Audit traces, replayable snapshots, audit bundles, SQLite trace storage, Prometheus metrics, and OpenTelemetry-shaped exports.
-- Python SDK, CLI, YAML policies, and integration shims for web frameworks and AI app frameworks.
-
 ## Install
 
 ```bash
 pip install policyaware
 ```
 
-Upgrade to the latest version:
+Upgrade:
 
 ```bash
 pip install --upgrade policyaware
+```
+
+Optional ML/provider extras:
+
+```bash
+pip install "policyaware[presidio]"
+pip install "policyaware[ml]"
+pip install "policyaware[onnx]"
+pip install "policyaware[providers]"
 ```
 
 ## Minimal Example
@@ -50,16 +48,30 @@ print(response.policy.reason_codes)
 print(response.trace_id)
 ```
 
-## Documentation Map
+## Capability Documentation
+
+Start here: [Capabilities](Capabilities)
+
+- [Data Protection](Data-Protection)
+- [Policy Enforcement](Policy-Enforcement)
+- [Gateway Orchestration](Gateway-Orchestration)
+- [Risk Classification](Risk-Classification)
+- [Model Routing and Providers](Model-Routing-and-Providers)
+- [Tool Governance](Tool-Governance)
+- [Evaluation](Evaluation)
+- [Audit and Observability](Audit-and-Observability)
+- [ML-Assisted Signals](ML-Assisted-Signals)
+- [Ready-To-Use YAML](Ready-To-Use-YAML)
+
+## Additional Guides
 
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
 - [Architecture](Architecture)
-- [Policy Engine](Policy-Engine)
-- [MCP and Tool Governance](MCP-and-Tool-Governance)
-- [Provider Routing](Provider-Routing)
-- [Evaluation and Audit](Evaluation-and-Audit)
 - [CLI Reference](CLI-Reference)
+- [ML Integrations](ML-Integrations)
+- [Provider Adapter Examples](Provider-Adapter-Examples)
+- [YAML Policy Templates](YAML-Policy-Templates)
 
 ## Project Links
 
