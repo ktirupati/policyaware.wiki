@@ -2,16 +2,18 @@
 
 - [Home](Home)
 - [Capabilities](Capabilities)
-  - [Data Protection](Data-Protection)
-  - [Policy Enforcement](Policy-Enforcement)
-  - [Gateway Orchestration](Gateway-Orchestration)
-  - [Risk Classification](Risk-Classification)
-  - [Model Routing and Providers](Model-Routing-and-Providers)
-  - [Tool Governance](Tool-Governance)
-  - [Evaluation](Evaluation)
-  - [Audit and Observability](Audit-and-Observability)
-  - [ML-Assisted Signals](ML-Assisted-Signals)
-  - [Ready-To-Use YAML](Ready-To-Use-YAML)
+- [Copy-Paste Examples](Copy-Paste-Examples)
+- [Comparison](Comparison)
+- [Ready-To-Use YAML](Ready-To-Use-YAML)
+- [Data Protection](Data-Protection)
+- [Policy Enforcement](Policy-Enforcement)
+- [Gateway Orchestration](Gateway-Orchestration)
+- [Risk Classification](Risk-Classification)
+- [Model Routing and Providers](Model-Routing-and-Providers)
+- [Tool Governance](Tool-Governance)
+- [Evaluation](Evaluation)
+- [Audit and Observability](Audit-and-Observability)
+- [ML-Assisted Signals](ML-Assisted-Signals)
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
 - [Architecture](Architecture)
@@ -19,6 +21,10 @@
 - [ML Integrations](ML-Integrations)
 - [Provider Adapter Examples](Provider-Adapter-Examples)
 - [YAML Policy Templates](YAML-Policy-Templates)
+
+## Author
+
+- [Krishna Kishor Tirupati](https://github.com/ktirupati)
 
 ## External
 

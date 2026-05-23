@@ -1,5 +1,7 @@
 # PolicyAware AI Gateway
 
+Add deny-by-default policy, PII redaction, tool governance, model routing, evaluation, and audit traces to LLM apps in minutes.
+
 PolicyAware AI Gateway is an open-source governance and control plane for enterprise LLM, RAG, AI agent, and MCP-style tool workflows.
 
 It enforces organizational, security, privacy, compliance, cost, routing, and tool-use policies before requests reach models or tools, then evaluates outputs for safety, quality, compliance, and auditability.
@@ -48,9 +50,14 @@ print(response.policy.reason_codes)
 print(response.trace_id)
 ```
 
-## Capability Documentation
+## Start Here
 
-Start here: [Capabilities](Capabilities)
+- [Capabilities](Capabilities)
+- [Copy-Paste Examples](Copy-Paste-Examples)
+- [Comparison: PolicyAware vs guardrails vs AI gateway vs model router](Comparison)
+- [Ready-To-Use YAML](Ready-To-Use-YAML)
+
+## Capability Documentation
 
 - [Data Protection](Data-Protection)
 - [Policy Enforcement](Policy-Enforcement)
@@ -61,21 +68,15 @@ Start here: [Capabilities](Capabilities)
 - [Evaluation](Evaluation)
 - [Audit and Observability](Audit-and-Observability)
 - [ML-Assisted Signals](ML-Assisted-Signals)
-- [Ready-To-Use YAML](Ready-To-Use-YAML)
 
-## Additional Guides
+## Author
 
-- [Installation](Installation)
-- [Quick Start](Quick-Start)
-- [Architecture](Architecture)
-- [CLI Reference](CLI-Reference)
-- [ML Integrations](ML-Integrations)
-- [Provider Adapter Examples](Provider-Adapter-Examples)
-- [YAML Policy Templates](YAML-Policy-Templates)
+Created and maintained by **Krishna Kishor Tirupati**.
 
-## Project Links
+Project links:
 
 - PyPI: https://pypi.org/project/policyaware/
 - GitHub: https://github.com/ktirupati/policyaware
+- GitHub profile: https://github.com/ktirupati
 - GitHub Pages docs: https://ktirupati.github.io/policyaware/
 - License: Apache-2.0
