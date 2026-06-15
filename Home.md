@@ -55,6 +55,7 @@ print(response.trace_id)
 - [Capabilities](Capabilities)
 - [Copy-Paste Examples](Copy-Paste-Examples)
 - [Comparison: PolicyAware vs guardrails vs AI gateway vs model router](Comparison)
+- [SEO And Distribution](SEO-And-Distribution)
 - [Ready-To-Use YAML](Ready-To-Use-YAML)
 
 ## Capability Documentation
@@ -68,6 +69,12 @@ print(response.trace_id)
 - [Evaluation](Evaluation)
 - [Audit and Observability](Audit-and-Observability)
 - [ML-Assisted Signals](ML-Assisted-Signals)
+
+## Articles
+
+- [PolicyAware vs Guardrails vs AI Gateways vs Model Routers](https://dev.to/ktirupati/policyaware-vs-guardrails-vs-ai-gateways-vs-model-routers-the-comparison-every-ai-engineer-needs-289p)
+- [Build a Policy-Aware AI Gateway in Python](https://dev.to/ktirupati/build-a-policy-aware-ai-gateway-in-python-data-protection-policy-enforcement-with-policyaware-462h)
+- [Stop Shipping AI Features Without Guardrails](https://medium.com/@krishna.k.tirupati/stop-shipping-ai-features-without-guardrails-build-safer-ai-apps-with-policyaware-8bfd8509e4fb)
 
 ## Author
 

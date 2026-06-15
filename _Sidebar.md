@@ -1,9 +1,10 @@
-## PolicyAware Wiki
+﻿## PolicyAware Wiki
 
 - [Home](Home)
 - [Capabilities](Capabilities)
 - [Copy-Paste Examples](Copy-Paste-Examples)
 - [Comparison](Comparison)
+- [SEO And Distribution](SEO-And-Distribution)
 - [Ready-To-Use YAML](Ready-To-Use-YAML)
 - [Data Protection](Data-Protection)
 - [Policy Enforcement](Policy-Enforcement)
@@ -31,3 +32,4 @@
 - [PyPI](https://pypi.org/project/policyaware/)
 - [Repository](https://github.com/ktirupati/policyaware)
 - [Docs Site](https://ktirupati.github.io/policyaware/)
+
