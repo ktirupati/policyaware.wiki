@@ -15,6 +15,7 @@
 - [Evaluation](Evaluation)
 - [Audit and Observability](Audit-and-Observability)
 - [ML-Assisted Signals](ML-Assisted-Signals)
+- [Local Code Scan](Local-Code-Scan)
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
 - [Architecture](Architecture)

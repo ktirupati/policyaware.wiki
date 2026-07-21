@@ -66,6 +66,64 @@ Create an HTML trace viewer:
 policyaware audit view .policyaware/traces.jsonl --output trace-viewer.html
 ```
 
+## Local Code Scan
+
+Generate the default HTML report:
+
+```bash
+policyaware scan . --out policyaware-scan-report.html
+```
+
+Generate HTML, JSON, SARIF, and Markdown reports:
+
+```bash
+policyaware scan . --format html,json,sarif,markdown
+```
+
+Use a scan config YAML:
+
+```bash
+policyaware scan . --config examples/policyaware-scan.yaml
+```
+
+Fail CI on high or critical findings:
+
+```bash
+policyaware scan . --fail-on high
+```
+
+Scan only changed files:
+
+```bash
+policyaware scan . --diff --diff-base origin/main
+```
+
+Use a baseline of accepted findings:
+
+```bash
+policyaware scan . --write-baseline policyaware-baseline.json
+policyaware scan . --baseline policyaware-baseline.json --fail-on high
+```
+
+Write specific report paths:
+
+```bash
+policyaware scan . \
+  --out policyaware-scan-report.html \
+  --json policyaware-scan-report.json \
+  --sarif policyaware-scan-report.sarif \
+  --markdown policyaware-scan-report.md
+```
+
+Control scope:
+
+```bash
+policyaware scan . --include ".py,.yaml,.json,.ipynb,.tf"
+policyaware scan . --exclude "tests,fixtures,generated"
+policyaware scan . --ignore-file .policyawareignore
+policyaware scan . --max-file-size 1mb
+```
+
 ## Observability
 
 Prometheus text output:

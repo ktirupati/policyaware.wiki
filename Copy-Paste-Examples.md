@@ -19,6 +19,7 @@ These examples are small runnable folders designed for developers searching for 
 | Provider Routing By Risk | Route public-safe requests to low-cost models and high-risk requests to approved models. | https://github.com/ktirupati/policyaware/tree/main/examples/provider-routing-by-risk |
 | Audit Trace Viewer | Write audit traces and generate a local HTML trace viewer. | https://github.com/ktirupati/policyaware/tree/main/examples/audit-trace-viewer |
 | Approval Workflow Hooks | Send high-risk requests to approval instead of calling a model. | https://github.com/ktirupati/policyaware/tree/main/examples/approval-workflow-hooks |
+| Local Code Scan | Scan local AI app code and generate HTML, JSON, SARIF, and Markdown governance reports. | https://github.com/ktirupati/policyaware/blob/main/docs/local-code-scan.md |
 
 ## Recommended First Run
 
@@ -38,6 +39,22 @@ gateway_decision=conditional_allow
 gateway_actions=redact
 ```
 
+## Local Code Scan Example
+
+```bash
+policyaware scan . --config examples/policyaware-scan.yaml --format html,json,sarif,markdown
+policyaware scan . --diff --diff-base origin/main --fail-on high
+```
+
+Outputs:
+
+```text
+policyaware-scan-report.html
+policyaware-scan-report.json
+policyaware-scan-report.sarif
+policyaware-scan-report.md
+```
+
 ## Why These Examples Matter
 
 They show how PolicyAware fits into common developer searches:
@@ -50,3 +67,4 @@ They show how PolicyAware fits into common developer searches:
 - risk-based model routing
 - audit trace viewer
 - approval workflow hooks
+- local AI governance code scan

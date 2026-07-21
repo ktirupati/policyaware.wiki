@@ -110,3 +110,31 @@ Expected behavior:
 - High-risk request is classified.
 - Approval is required before model/tool execution.
 - Approval metadata is attached to the response.
+
+## 5. Scan Local AI Code
+
+Run a fast local governance scan:
+
+```bash
+policyaware scan . --out policyaware-scan-report.html
+```
+
+Generate all report formats:
+
+```bash
+policyaware scan . --format html,json,sarif,markdown
+```
+
+Use scan config:
+
+```bash
+policyaware scan . --config examples/policyaware-scan.yaml --fail-on high
+```
+
+Scan only changed files in a pull request:
+
+```bash
+policyaware scan . --diff --diff-base origin/main
+```
+
+The scan report checks for PII, PHI, secrets, direct LLM calls, provider routing gaps, MCP/tool governance, autonomous agents, RAG grounding, data residency, cost controls, policy YAML issues, configuration risks, and audit gaps.
