@@ -59,6 +59,10 @@ print(response.trace_id)
 - [Copy-Paste Examples](Copy-Paste-Examples)
 - [Comparison: PolicyAware vs guardrails vs AI gateway vs model router](Comparison)
 - [SEO And Distribution](SEO-And-Distribution)
+- [Feedback And Testimonials](Feedback-And-Testimonials)
+- [Adoption And Impact](Adoption-And-Impact)
+- [Contributing](Contributing)
+- [Roadmap](Roadmap)
 - [Ready-To-Use YAML](Ready-To-Use-YAML)
 - [Local Code Scan](Local-Code-Scan)
 
@@ -101,5 +105,16 @@ Project links:
 - PyPI: https://pypi.org/project/policyaware/
 - GitHub: https://github.com/ktirupati/policyaware
 - GitHub profile: https://github.com/ktirupati
+- LinkedIn: https://www.linkedin.com/in/krishna-tirupati/
 - GitHub Pages docs: https://ktirupati.github.io/policyaware/
 - License: Apache-2.0
+
+## Feedback And Testimonials
+
+Using PolicyAware in a project, prototype, enterprise AI workflow, security review, or governance evaluation?
+
+- Private structured feedback form: https://docs.google.com/forms/d/e/1FAIpQLSc2QcQydjXZ0YF9bbVSpudoM5y8noxIP5jU-acVmjlyvf6Slg/viewform
+- Public GitHub Discussions: https://github.com/ktirupati/policyaware/discussions
+- Testimonials and Show and Tell: https://github.com/ktirupati/policyaware/discussions/categories/show-and-tell
+
+Please do not share secrets, private prompts, PHI, PII, customer data, or confidential internal details.
