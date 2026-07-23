@@ -138,3 +138,78 @@ policyaware scan . --diff --diff-base origin/main
 ```
 
 The scan report checks for PII, PHI, secrets, direct LLM calls, provider routing gaps, MCP/tool governance, autonomous agents, RAG grounding, data residency, cost controls, policy YAML issues, configuration risks, and audit gaps.
+
+## 6. Add Optional Guardrails Integrations
+
+Use PolicyAware as the control plane and attach NeMo Guardrails, Guardrails AI, or your own internal validator as adapter modules.
+
+Install optional extras:
+
+```bash
+pip install "policyaware[nemo]"
+pip install "policyaware[guardrails-ai]"
+```
+
+Policy YAML:
+
+```yaml
+id: full_stack_guardrails_policy
+schema_version: "0.2"
+default: deny
+
+guards:
+  input:
+    - name: demo_guard
+      custom: true
+      when:
+        request.task_type: support
+  output:
+    - name: demo_guard
+      custom: true
+      when:
+        request.task_type: support
+
+rules:
+  - name: allow_low_risk_support
+    effect: allow
+    when:
+      user.role: support_agent
+      request.risk: low
+```
+
+Python:
+
+```python
+from policyaware import Gateway, GatewayRequest, GuardrailResult, PolicyEngine
+
+
+class DemoGuard:
+    name = "demo_guard"
+
+    def inspect_input(self, request):
+        return GuardrailResult(name=self.name)
+
+    def inspect_output(self, request, output_text):
+        return GuardrailResult(name=self.name, transformed_text="validated output")
+
+
+gateway = Gateway(
+    policy_engine=PolicyEngine.from_file("policy.yaml"),
+    guard_registry={"demo_guard": DemoGuard()},
+)
+
+response = gateway.chat(
+    GatewayRequest(
+        tenant="acme",
+        app="support-copilot",
+        user={"id": "u_100", "role": "support_agent"},
+        context={"region": "us", "risk": "low", "task_type": "support"},
+        messages=[{"role": "user", "content": "Create a safe response."}],
+    )
+)
+
+print(response.content)
+print(response.metadata["guardrails"])
+```
+
+More detail: [Guardrails Integrations](Guardrails-Integrations).

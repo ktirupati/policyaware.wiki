@@ -14,6 +14,7 @@
 - [Tool Governance](Tool-Governance)
 - [Evaluation](Evaluation)
 - [Audit and Observability](Audit-and-Observability)
+- [Guardrails Integrations](Guardrails-Integrations)
 - [ML-Assisted Signals](ML-Assisted-Signals)
 - [Local Code Scan](Local-Code-Scan)
 - [Installation](Installation)

@@ -356,7 +356,78 @@ connectors:
           max_rows: 1000
 ```
 
-## 7. Golden Evaluation Suite
+## 7. Full-Stack Guardrails Policy
+
+Save as `full-stack-guardrails.yaml`.
+
+Use this when PolicyAware should orchestrate optional guardrails libraries or internal validators as part of the same governed gateway flow.
+
+```yaml
+id: full_stack_guardrails_policy
+schema_version: "0.2"
+default: deny
+
+guards:
+  input:
+    - name: nemo
+      config_path: rails/
+      when:
+        request.task_type: chatbot
+
+    - name: internal_safety
+      custom: true
+      when:
+        request.domain_in:
+          - healthcare
+          - finance
+          - legal
+
+  output:
+    - name: guardrails_ai
+      rail_spec: guardrails/spec.rail
+      when:
+        request.output_format: json
+
+rules:
+  - name: deny_secrets
+    effect: deny
+    when:
+      data.contains_secrets: true
+
+  - name: redact_pii
+    effect: transform
+    action: redact
+    when:
+      data.contains_pii: true
+
+  - name: allow_low_medium_risk_users
+    effect: allow
+    when:
+      user.role_in:
+        - support_agent
+        - developer
+        - analyst
+      risk.tier_in:
+        - low
+        - medium
+
+  - name: require_approval_for_high_risk
+    effect: require_approval
+    when:
+      risk.tier_in:
+        - high
+        - critical
+```
+
+List guard declarations:
+
+```bash
+policyaware guards list full-stack-guardrails.yaml
+```
+
+More detail: [Guardrails Integrations](Guardrails-Integrations).
+
+## 8. Golden Evaluation Suite
 
 Save as `governance-eval.yaml`.
 
@@ -420,7 +491,7 @@ Run:
 policyaware eval run governance-eval.yaml --policy-file basic-enterprise.yaml
 ```
 
-## 8. Provider Routing Configuration
+## 9. Provider Routing Configuration
 
 Save as `routing.yaml`.
 

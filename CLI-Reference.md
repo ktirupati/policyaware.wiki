@@ -46,6 +46,16 @@ policyaware eval run examples/evals/executable_governance_cases.yaml \
   --policy-file examples/policies/basic.yaml
 ```
 
+## Guardrails
+
+List NeMo Guardrails, Guardrails AI, or custom guards declared in a policy:
+
+```bash
+policyaware guards list examples/full-stack-guardrails/policy.yaml
+```
+
+Use this before rollout to confirm which input and output guard adapters will run for a policy.
+
 ## Audit
 
 Create an audit bundle:

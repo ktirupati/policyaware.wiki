@@ -64,6 +64,7 @@ policyaware scan ./mylocalfolder --fail-on high
 | Autonomous agents | `while True`, `agent.run`, auto-execute patterns | Add human approval, max iterations, budgets, and audit logs. |
 | Cost governance | Model or agent calls without token, timeout, rate, retry, or cost limits | Define request-level and workflow-level limits. |
 | RAG governance | Retrieval, vector stores, embeddings, missing citations | Add grounding, source metadata, and citation checks. |
+| Guardrails integration | NeMo Guardrails, Guardrails AI, custom guard usage, missing guard config | Orchestrate guardrails through PolicyAware and declare guard behavior in YAML. |
 | Data pipelines | PySpark, Spark reads/writes, sensitive columns, cloud storage paths | Mask sensitive columns and audit data writes. |
 | Configuration governance | `.env`, YAML, JSON, Terraform, Docker, CI/CD files | Use secret manager references and avoid plaintext secrets. |
 | YAML policy quality | Policy schema errors and missing `default: deny` | Validate policies and keep deny-by-default behavior. |
@@ -128,6 +129,7 @@ The generated HTML report includes:
 - findings grouped by file
 - redacted evidence
 - suggested fix snippets
+- guardrails orchestration findings
 - policy coverage score
 - governance reviewer summary
 - links to PolicyAware documentation
@@ -344,6 +346,38 @@ print(report.compliance_counts)
   ],
   "findings": []
 }
+```
+
+## Guardrails Scan Checks
+
+`policyaware scan` detects guardrails-related governance gaps:
+
+- direct NeMo Guardrails or Guardrails AI usage outside PolicyAware orchestration
+- NeMo guard policy entries missing `config_path` or `config`
+- Guardrails AI policy entries missing `rail_spec`, `rail`, or `spec`
+- custom guard policy entries missing `custom: true`
+- guard policy entries without a `when` condition
+
+Example finding category:
+
+```text
+Guardrails Integration
+```
+
+Recommended fix:
+
+```yaml
+guards:
+  input:
+    - name: nemo
+      config_path: rails/
+      when:
+        request.task_type: chatbot
+  output:
+    - name: guardrails_ai
+      rail_spec: guardrails/spec.rail
+      when:
+        request.output_format: json
 ```
 
 ## Recommended Workflow

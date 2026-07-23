@@ -18,8 +18,9 @@ Each capability guide includes copy/paste code, YAML examples, and API tables th
 | Evaluation | Check leakage, citations, policy consistency, golden datasets | `RuntimeEvaluator`, `EvalSuiteRunner` |
 | Audit | Persist traces, replay requests, generate evidence bundles | `AuditLogger`, `SQLiteAuditLogger`, `AuditBundleWriter`, `TraceViewer` |
 | Observability | Export local traces as Prometheus or OpenTelemetry-shaped data | `PrometheusExporter`, `OpenTelemetryJsonExporter` |
+| Guardrails integrations | Orchestrate NeMo Guardrails, Guardrails AI, and custom validators inside the PolicyAware gateway flow | `GuardrailResult`, `NeMoGuardrailsAdapter`, `GuardrailsAIAdapter`, `Gateway.add_input_guard` |
 | ML-assisted signals | Add optional PII, prompt-injection, domain/risk classifier signals | `CompositeMLClassifier`, `MLSignal`, ML adapters |
-| Local code scan | Scan repos for PII, PHI, secrets, direct LLM calls, provider routing, MCP/tool use, RAG, data residency, cost, policy YAML, config, and audit gaps | `LocalCodeScanner`, `ScanConfig`, `policyaware scan` |
+| Local code scan | Scan repos for PII, PHI, secrets, direct LLM calls, provider routing, MCP/tool use, RAG, guardrails usage, data residency, cost, policy YAML, config, and audit gaps | `LocalCodeScanner`, `ScanConfig`, `policyaware scan` |
 
 ## Capability Guides
 
@@ -34,6 +35,7 @@ Each capability guide includes copy/paste code, YAML examples, and API tables th
 - [Tool Governance](Tool-Governance)
 - [Evaluation](Evaluation)
 - [Audit And Observability](Audit-and-Observability)
+- [Guardrails Integrations](Guardrails-Integrations)
 - [ML-Assisted Signals](ML-Assisted-Signals)
 - [Local Code Scan](Local-Code-Scan)
 
@@ -49,6 +51,7 @@ Each capability guide includes copy/paste code, YAML examples, and API tables th
 | [Tool Governance](Tool-Governance) | Main APIs, `ToolCallRequest` fields, `ToolDecision` result fields |
 | [Evaluation](Evaluation) | Main APIs, `EvalResult` fields, `EvalReport` fields, eval case YAML fields |
 | [Audit And Observability](Audit-and-Observability) | Main APIs, `AuditTrace` fields, exporter APIs |
+| [Guardrails Integrations](Guardrails-Integrations) | Adapter APIs, YAML guard config, metadata shape, scan checks |
 | [ML-Assisted Signals](ML-Assisted-Signals) | Main APIs, `MLSignal` fields, YAML policy fields |
 | [Local Code Scan](Local-Code-Scan) | Main APIs, `ScanFinding` fields, scan config YAML, suppressions, report formats |
 

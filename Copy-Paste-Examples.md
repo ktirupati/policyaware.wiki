@@ -19,6 +19,7 @@ These examples are small runnable folders designed for developers searching for 
 | Provider Routing By Risk | Route public-safe requests to low-cost models and high-risk requests to approved models. | https://github.com/ktirupati/policyaware/tree/main/examples/provider-routing-by-risk |
 | Audit Trace Viewer | Write audit traces and generate a local HTML trace viewer. | https://github.com/ktirupati/policyaware/tree/main/examples/audit-trace-viewer |
 | Approval Workflow Hooks | Send high-risk requests to approval instead of calling a model. | https://github.com/ktirupati/policyaware/tree/main/examples/approval-workflow-hooks |
+| Full-Stack Guardrails | Orchestrate custom guards, NeMo Guardrails, or Guardrails AI through PolicyAware input/output hooks. | https://github.com/ktirupati/policyaware/tree/main/examples/full-stack-guardrails |
 | Local Code Scan | Scan local AI app code and generate HTML, JSON, SARIF, and Markdown governance reports. | https://github.com/ktirupati/policyaware/blob/main/docs/local-code-scan.md |
 
 ## Recommended First Run
@@ -55,6 +56,28 @@ policyaware-scan-report.sarif
 policyaware-scan-report.md
 ```
 
+## Full-Stack Guardrails Example
+
+```bash
+cd examples/full-stack-guardrails
+python demo.py
+```
+
+Expected output:
+
+```text
+decision=allow
+content=validated output
+input_guard=demo_guard
+output_guard=demo_guard
+```
+
+Inspect guards declared in YAML:
+
+```bash
+policyaware guards list examples/full-stack-guardrails/policy.yaml
+```
+
 ## Why These Examples Matter
 
 They show how PolicyAware fits into common developer searches:
@@ -67,4 +90,5 @@ They show how PolicyAware fits into common developer searches:
 - risk-based model routing
 - audit trace viewer
 - approval workflow hooks
+- full-stack guardrails orchestration
 - local AI governance code scan

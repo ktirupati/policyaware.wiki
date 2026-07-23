@@ -1,6 +1,6 @@
 # PolicyAware AI Gateway
 
-Add deny-by-default policy, PII redaction, tool governance, model routing, evaluation, audit traces, and local AI governance code scanning to LLM apps in minutes.
+Add deny-by-default policy, PII redaction, tool governance, model routing, optional guardrails integrations, evaluation, audit traces, and local AI governance code scanning to LLM apps in minutes.
 
 PolicyAware AI Gateway is an open-source governance and control plane for enterprise LLM, RAG, AI agent, and MCP-style tool workflows.
 
@@ -25,6 +25,9 @@ pip install "policyaware[presidio]"
 pip install "policyaware[ml]"
 pip install "policyaware[onnx]"
 pip install "policyaware[providers]"
+pip install "policyaware[nemo]"
+pip install "policyaware[guardrails-ai]"
+pip install "policyaware[full]"
 ```
 
 ## Minimal Example
@@ -69,12 +72,13 @@ print(response.trace_id)
 - [Tool Governance](Tool-Governance)
 - [Evaluation](Evaluation)
 - [Audit and Observability](Audit-and-Observability)
+- [Guardrails Integrations](Guardrails-Integrations)
 - [ML-Assisted Signals](ML-Assisted-Signals)
 - [Local Code Scan](Local-Code-Scan)
 
 ## Local Code Scan
 
-Scan a repository and generate governance reports for PII, PHI, secrets, direct LLM calls, provider routing gaps, MCP/tool governance, autonomous agents, RAG grounding, data residency, cost controls, policy YAML, configuration risks, and audit gaps.
+Scan a repository and generate governance reports for PII, PHI, secrets, direct LLM calls, provider routing gaps, MCP/tool governance, autonomous agents, RAG grounding, guardrails integration gaps, data residency, cost controls, policy YAML, configuration risks, and audit gaps.
 
 ```bash
 policyaware scan . --format html,json,sarif,markdown
