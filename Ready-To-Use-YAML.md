@@ -19,6 +19,23 @@ from policyaware import Gateway
 gateway = Gateway.from_policy_file("policy.yaml")
 ```
 
+## Generate A Starter Policy
+
+Use `policyaware init` to create a NIST-aligned deny-by-default starter policy:
+
+```bash
+policyaware init
+policyaware policy validate policyaware.yaml
+```
+
+The generated policy includes baseline rules for PII/PHI/secrets handling, risky MCP/tool command blocking, approval for side-effecting tool actions, token budget caps, and high-iteration agent workflows.
+
+Use `--force` only when you intentionally want to overwrite an existing policy:
+
+```bash
+policyaware init --out policyaware.yaml --force
+```
+
 ## 1. Basic Enterprise Policy
 
 Save as `basic-enterprise.yaml`.

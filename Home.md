@@ -1,15 +1,42 @@
-# PolicyAware AI Gateway
+# PolicyAware AI Gateway & Agent Control Plane
 
-Add deny-by-default policy, PII redaction, tool governance, model routing, optional guardrails integrations, evaluation, audit traces, and local AI governance code scanning to LLM apps in minutes.
+Add deny-by-default policy, PII redaction, MCP tool governance, model routing, optional guardrails integrations, evaluation, local AI governance code scanning, and audit traces to LLM apps in minutes.
 
-PolicyAware AI Gateway is an open-source governance and control plane for enterprise LLM, RAG, AI agent, and MCP-style tool workflows.
+PolicyAware is an open-source AI control plane and security gateway for governed LLM applications, RAG pipelines, MCP-style tools, and autonomous AI agents.
 
-It enforces organizational, security, privacy, compliance, cost, routing, and tool-use policies before requests reach models or tools, then evaluates outputs for safety, quality, compliance, and auditability.
+Distributed as a lightweight Python package (`pip install policyaware`), it helps teams inspect prompts, request context, tool calls, model routing decisions, outputs, local code, and audit traces before AI workflows move into production.
+
+Unlike basic content filters that only check text strings, PolicyAware provides policy-aware governance across requests, tools, models, evaluations, and local code scans.
+
+## Enterprise Core Capabilities
+
+### Agent Control Plane And MCP Governance
+
+- Action-level tool governance for connector names, action names, arguments, user role, tenant, region, and approval requirements.
+- Deny-by-default MCP-style tool policies that block unauthorized or destructive actions unless explicitly allowed.
+
+### Multi-Engine Security And Guardrail Orchestration
+
+- Unified governance pipeline for data protection, YAML policy enforcement, risk classification, model routing, guardrail adapters, evaluation, and audit logging.
+- Optional integrations for Microsoft Presidio, ProtectAI/Transformers-based classifiers, NVIDIA NeMo Guardrails, and Guardrails AI adapters.
+
+### Cost-Aware Runtime Routing And FinOps Controls
+
+- Policy-based model routing across local and external model providers by task type, risk, region, provider availability, cost, quality, and policy constraints.
+- Token, budget, and risk-aware limits to help reduce runaway agent loops and uncontrolled model usage.
+
+### Observability, Audit, And Local Code Scanning
+
+- Audit-ready traces with policy decisions, risk tiers, reason codes, model choices, evaluation scores, token estimates, and request/response snapshots.
+- Prometheus-style and OpenTelemetry-shaped exports for monitoring and compliance workflows.
+- `policyaware scan` reports for PII, PHI, secrets, direct LLM calls, missing tool governance, weak routing controls, audit gaps, and configuration risks.
 
 ## Install
 
 ```bash
 pip install policyaware
+policyaware init
+policyaware policy validate policyaware.yaml
 ```
 
 Upgrade:
@@ -57,6 +84,12 @@ print(response.trace_id)
 
 - [Capabilities](Capabilities)
 - [Copy-Paste Examples](Copy-Paste-Examples)
+- [Usage Modes](Usage-Modes)
+- [Enterprise Readiness](Enterprise-Readiness)
+- [Limitations And Scope](Limitations-And-Scope)
+- [Security Model](Security-Model)
+- [Examples Matrix](Examples-Matrix)
+- [Compatibility](Compatibility)
 - [Comparison: PolicyAware vs guardrails vs AI gateway vs model router](Comparison)
 - [SEO And Distribution](SEO-And-Distribution)
 - [Feedback And Testimonials](Feedback-And-Testimonials)
@@ -77,6 +110,7 @@ print(response.trace_id)
 - [Evaluation](Evaluation)
 - [Audit and Observability](Audit-and-Observability)
 - [Guardrails Integrations](Guardrails-Integrations)
+- [LangChain And LlamaIndex Callback Integrations](Framework-Callbacks)
 - [ML-Assisted Signals](ML-Assisted-Signals)
 - [Local Code Scan](Local-Code-Scan)
 

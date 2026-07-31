@@ -2,6 +2,15 @@
 
 ## 1. Create A Policy
 
+Generate a starter policy:
+
+```bash
+policyaware init
+policyaware policy validate policyaware.yaml
+```
+
+Or create one manually:
+
 ```yaml
 id: basic_enterprise_policy
 default: deny

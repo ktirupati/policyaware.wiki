@@ -4,6 +4,14 @@ The `policyaware` CLI helps developers test policies, explain decisions, classif
 
 ## Policy Commands
 
+Generate a NIST-aligned starter policy:
+
+```bash
+policyaware init
+policyaware init --out config/policyaware.yaml
+policyaware init --out policyaware.yaml --force
+```
+
 Validate a YAML policy:
 
 ```bash
