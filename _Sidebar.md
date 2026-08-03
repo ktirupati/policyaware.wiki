@@ -4,6 +4,9 @@
 - [Capabilities](Capabilities)
 - [Copy-Paste Examples](Copy-Paste-Examples)
 - [Usage Modes](Usage-Modes)
+- [Integration Strategy](Integration-Strategy)
+- [Integration Recommender](Integration-Recommender)
+- [CLI Usability](CLI-Usability)
 - [Enterprise Readiness](Enterprise-Readiness)
 - [Limitations And Scope](Limitations-And-Scope)
 - [Security Model](Security-Model)
@@ -26,6 +29,9 @@
 - [Audit and Observability](Audit-and-Observability)
 - [Guardrails Integrations](Guardrails-Integrations)
 - [Framework Callbacks](Framework-Callbacks)
+- [LangGraph Integration](LangGraph-Integration)
+- [Haystack Integration](Haystack-Integration)
+- [Microsoft AGT-Style Interop](Microsoft-AGT-Interop)
 - [ML-Assisted Signals](ML-Assisted-Signals)
 - [Local Code Scan](Local-Code-Scan)
 - [Installation](Installation)
@@ -35,6 +41,7 @@
 - [ML Integrations](ML-Integrations)
 - [Provider Adapter Examples](Provider-Adapter-Examples)
 - [YAML Policy Templates](YAML-Policy-Templates)
+- [Benchmarks](Benchmarks)
 
 ## Author
 
