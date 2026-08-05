@@ -104,6 +104,16 @@ Use a scan config YAML:
 policyaware scan . --config examples/policyaware-scan.yaml
 ```
 
+### Use a built-in ruleset
+
+```bash
+policyaware scan . --ruleset ai-agent-security
+```
+
+Available rulesets are `all`, `ai-agent-security`, `prompt-injection`,
+`secrets`, `mcp-security`, and `enterprise-governance`. A custom `--config`
+cannot be combined with a non-default ruleset.
+
 Fail CI on high or critical findings:
 
 ```bash
