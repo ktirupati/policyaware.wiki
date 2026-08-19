@@ -41,6 +41,23 @@ rules:
       risk.tier_in: ["high", "critical"]
 ```
 
+If multiple teams own different policy layers, compose them before runtime:
+
+```bash
+policyaware policy compose-check examples/policy-composition/policy-stack-safe.yaml
+policyaware policy compose examples/policy-composition/policy-stack-safe.yaml \
+  --out policyaware.composed.yaml
+policyaware policy validate policyaware.composed.yaml
+```
+
+Then load the composed policy:
+
+```python
+from policyaware import Gateway
+
+gateway = Gateway.from_policy_file("policyaware.composed.yaml")
+```
+
 ## 2. Call The Gateway
 
 ```python

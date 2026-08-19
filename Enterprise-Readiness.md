@@ -18,7 +18,7 @@ PolicyAware is an open-source framework that enterprise teams can embed, extend,
 | Guardrail orchestration | Optional adapters for NeMo Guardrails, Guardrails AI, and custom input/output validators. |
 | Runtime evaluation | Leakage checks, citation checks, policy consistency scoring, and golden dataset execution support. |
 | Auditability | JSONL and SQLite audit storage, replay-ready traces, trace viewer, and audit bundle generation. |
-| Observability | Prometheus-style and OpenTelemetry-shaped exports for monitoring workflows. |
+| Observability | Live sidecar `/metrics`, Prometheus-style metrics, OpenTelemetry-shaped events, and audit-trace exports for monitoring workflows. |
 | Local code governance | `policyaware scan` for repository-level governance and compliance findings with HTML, JSON, SARIF, and Markdown outputs. |
 | Developer adoption | Python SDK, CLI, FastAPI/Flask shims, LangChain/LlamaIndex callbacks, copy-paste YAML policies, and runnable examples. |
 
@@ -47,6 +47,7 @@ flowchart TD
 - Use separate policies for development, staging, regulated workloads, and production.
 - Use `policyaware scan` in CI before release.
 - Export SARIF scan results to GitHub code scanning or compatible security tools.
+- Scrape sidecar `/metrics` or export trace-derived metrics into Prometheus, Grafana, OpenTelemetry Collector, Datadog, SIEM, or GRC workflows.
 - Use audit storage for production traces and evidence retention.
 - Require approval for high-risk, regulated, destructive, or autonomous tool actions.
 - Keep optional ML/guardrail integrations behind explicit extras so the base package remains lightweight.

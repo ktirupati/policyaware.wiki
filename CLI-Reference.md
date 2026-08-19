@@ -18,6 +18,21 @@ Validate a YAML policy:
 policyaware policy validate examples/policies/basic.yaml
 ```
 
+Check a hierarchical policy stack:
+
+```bash
+policyaware policy compose-check examples/policy-composition/policy-stack-safe.yaml
+```
+
+Compile global, compliance, tenant, app, and local policy layers into one runtime policy:
+
+```bash
+policyaware policy compose examples/policy-composition/policy-stack-safe.yaml \
+  --out policyaware.composed.yaml
+
+policyaware policy validate policyaware.composed.yaml
+```
+
 Run a basic policy test:
 
 ```bash

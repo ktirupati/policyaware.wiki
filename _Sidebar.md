@@ -8,6 +8,7 @@
 - [Integration Recommender](Integration-Recommender)
 - [CLI Usability](CLI-Usability)
 - [Policy Packs](Policy-Packs)
+- [Policy Composition](Policy-Composition)
 - [Policy Contract Checks](Policy-Contract-Checks)
 - [Security Boundaries](Security-Boundaries)
 - [Dynamic Policy Distribution](Dynamic-Policy-Distribution)

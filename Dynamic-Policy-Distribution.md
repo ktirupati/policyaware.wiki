@@ -4,6 +4,13 @@ PolicyAware can load policies from a central file, HTTP(S) source, AWS S3, Googl
 
 This helps teams running many agents avoid waiting for every application deployment when compliance teams need to revoke or tighten permissions.
 
+For multi-layer enterprise stacks, combine dynamic policy distribution with
+[Policy Composition](Policy-Composition). Composition defines predictable
+hierarchy and override behavior across global, compliance, region, tenant, app,
+and local policy layers. A common pattern is to run `policyaware policy compose`
+in CI, validate the composed policy, then publish the composed artifact to S3,
+GCS, ADLS Gen2, HTTP storage, or another central configuration source.
+
 ## Sidecar With Central Policy URL
 
 ```bash
@@ -14,7 +21,12 @@ policyaware up \
   --policy-url https://policy.internal.example.com/policyaware.yaml \
   --tool-policy tool-governance.yaml \
   --policy-refresh-seconds 30 \
+  --policy-timeout-seconds 5 \
+  --policy-retry-base-seconds 1 \
+  --policy-retry-max-seconds 60 \
+  --policy-retry-jitter-seconds 0.25 \
   --policy-cache .policyaware/policy-cache.yaml \
+  --fallback-policy examples/policies/emergency-fallback-deny.yaml \
   --require-auth
 ```
 
@@ -26,11 +38,38 @@ from policyaware import Gateway
 gateway = Gateway.from_policy_source(
     "https://policy.internal.example.com/policyaware.yaml",
     refresh_seconds=30,
+    timeout_seconds=5,
     cache_file=".policyaware/policy-cache.yaml",
+    fallback_policy_file="examples/policies/emergency-fallback-deny.yaml",
     auth_token="replace-with-policy-source-token",
     fail_closed=True,
+    retry_base_seconds=1,
+    retry_max_seconds=60,
+    retry_jitter_seconds=0.25,
 )
 ```
+
+## Cold-Start Fallback Policy
+
+Use a cache and a restrictive local fallback policy for container cold starts:
+
+```bash
+policyaware up \
+  --policy-url s3://policy-configs/prod/policyaware.yaml \
+  --policy-cache .policyaware/policy-cache.yaml \
+  --fallback-policy examples/policies/emergency-fallback-deny.yaml \
+  --require-auth
+```
+
+Startup order:
+
+```text
+remote source -> last known-good cache -> local emergency fallback -> fail closed
+```
+
+This prevents a microservice from running without policy if cloud storage, DNS,
+or the network is unavailable during startup. The bundled fallback policy denies
+all requests by default.
 
 ## AWS S3 Policy Source
 
@@ -41,6 +80,7 @@ policyaware up \
   --policy-url s3://policy-configs/prod/policyaware.yaml \
   --policy-refresh-seconds 30 \
   --policy-cache .policyaware/policy-cache.yaml \
+  --fallback-policy examples/policies/emergency-fallback-deny.yaml \
   --require-auth
 ```
 
@@ -89,6 +129,44 @@ policyaware policy pull \
   --cache .policyaware/policy-cache.yaml \
   --force
 ```
+
+## Thread-Safe Refresh Behavior
+
+Dynamic policy refreshes do not mutate the active policy engine in place.
+PolicyAware loads the source, validates the YAML, constructs a new policy engine,
+and then atomically swaps the active snapshot and engine under a lock.
+
+An in-flight request uses one complete policy object. It does not mix rules from
+the old policy and the new policy during refresh.
+
+Audit and telemetry paths store serialized request, response, decision,
+reason-code, and matched-rule fields. They do not retain references to old
+`PolicyEngine` objects, so after in-flight requests finish, old parsed policies
+are eligible for normal Python garbage collection.
+
+## Timeout And Retry-Storm Protection
+
+PolicyAware protects remote refreshes with:
+
+- strict fetch timeout, default `5` seconds
+- refresh TTL, default `60` seconds
+- exponential backoff after failed refreshes
+- jitter to avoid synchronized retries across many replicas
+- last known-good cache
+- restrictive emergency fallback policy
+- fail-closed behavior when no valid policy can be loaded
+
+If a central HTTP/S3/GCS/ADLS source slows down, PolicyAware does not retry on
+every request. It schedules the next attempt using backoff and jitter while
+continuing to use the active policy when one is already loaded.
+
+## Checksum Failure Behavior
+
+When `--policy-sha256` is configured and a downloaded policy does not match the
+expected checksum, PolicyAware logs a `CRITICAL` event through
+`policyaware.policy_source`, rejects the downloaded policy, and attempts the
+last known-good cache. The invalid download is not written to cache. If no valid
+cache or fallback exists, enforcement fails closed.
 
 ## Emergency Revoke Pattern
 

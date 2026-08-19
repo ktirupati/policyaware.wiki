@@ -15,6 +15,7 @@ policyaware up --policy policyaware.yaml --tool-policy tool-governance.yaml --po
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /health` | Liveness check. |
+| `GET /metrics` | Prometheus-compatible runtime policy and tool-governance metrics. |
 | `POST /v1/check` | Run prompt/context through PolicyAware Gateway. |
 | `POST /v1/tool/check` | Check MCP-style connector/action permissions. |
 | `POST /v1/route` | Return policy-aware route decision. |
@@ -26,6 +27,97 @@ policyaware up --policy policyaware.yaml --tool-policy tool-governance.yaml --po
 curl -X POST http://127.0.0.1:8080/v1/check \
   -H "Content-Type: application/json" \
   -d '{"prompt": "Email jane@example.com about this support case."}'
+```
+
+## Metrics
+
+```bash
+curl http://127.0.0.1:8080/metrics
+```
+
+With sidecar auth:
+
+```bash
+curl http://127.0.0.1:8080/metrics \
+  -H "Authorization: Bearer replace-with-secret-token"
+```
+
+Important metrics:
+
+```text
+policyaware_requests_total
+policyaware_policy_denied_total
+policyaware_approval_required_total
+policyaware_tool_denied_total
+policyaware_tool_approval_required_total
+policyaware_model_route_total
+policyaware_latency_ms_sum
+policyaware_latency_ms_count
+```
+
+## Blocked Action Rejection Handshake
+
+When PolicyAware denies a prompt or gates a tool call for approval, the sidecar
+adds a structured `rejection` object. Application routers should log this object
+to tracing/SIEM and return it to the caller instead of flattening the result into
+a vague error string.
+
+Denied prompt shape:
+
+```json
+{
+  "allowed": false,
+  "decision": "deny",
+  "reason_codes": ["DATA.SECRETS_DETECTED"],
+  "matched_rules": ["block_secrets"],
+  "trace_id": "trc_123",
+  "rejection": {
+    "schema_version": "0.4",
+    "blocked": true,
+    "status_code": 403,
+    "decision": "deny",
+    "reason_codes": ["DATA.SECRETS_DETECTED"],
+    "matched_rules": ["block_secrets"],
+    "trace_id": "trc_123"
+  }
+}
+```
+
+Tool approval shape:
+
+```json
+{
+  "allowed": false,
+  "decision": "require_approval",
+  "connector_id": "github",
+  "action": "create_pr",
+  "rejection": {
+    "blocked": true,
+    "status_code": 202,
+    "decision": "require_approval",
+    "connector_id": "github",
+    "action": "create_pr",
+    "approval_required": true
+  }
+}
+```
+
+## Cold-Start Fallback Policy
+
+For dynamic policy URLs, use a cache and local emergency fallback:
+
+```bash
+policyaware up \
+  --policy-url s3://policy-configs/prod/policyaware.yaml \
+  --policy-cache .policyaware/policy-cache.yaml \
+  --fallback-policy examples/policies/emergency-fallback-deny.yaml \
+  --require-auth
+```
+
+Resolution order:
+
+```text
+remote source -> last known-good cache -> local emergency fallback -> fail closed
 ```
 
 Do not expose the sidecar directly to the public internet. Put normal enterprise authentication, TLS, network policy, or service mesh controls in front of it.
