@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Capabilities](Capabilities)
+- [Use Cases](Use-Cases)
 - [Copy-Paste Examples](Copy-Paste-Examples)
 - [Usage Modes](Usage-Modes)
 - [Integration Strategy](Integration-Strategy)

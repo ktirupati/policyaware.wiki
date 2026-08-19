@@ -15,6 +15,26 @@
 - model router comparison
 - MCP tool governance
 - PII redaction before LLM calls
+- AI firewall for LLM agents
+- zero-trust AI agent governance
+- deny-by-default LLM gateway
+- policy-as-code for LLMs
+- centralized YAML policy distribution S3 GCS ADLS
+- cryptographically pinned remote compliance policy
+- fail-closed LLM security gateway
+- Python LLM token budget rate limiting
+- OpenTelemetry blocked AI actions
+
+## Use-Case Pages
+
+- [Use Cases](Use-Cases)
+- [AI Firewall For LLM Agents](https://github.com/ktirupati/policyaware/blob/main/docs/use-cases/ai-firewall-for-llm-agents.md)
+- [MCP Tool Permission Gateway](https://github.com/ktirupati/policyaware/blob/main/docs/use-cases/mcp-tool-permission-gateway.md)
+- [Policy-As-Code For LLMs](https://github.com/ktirupati/policyaware/blob/main/docs/use-cases/policy-as-code-for-llms.md)
+- [Centralized AI Policy Distribution](https://github.com/ktirupati/policyaware/blob/main/docs/use-cases/centralized-ai-policy-distribution.md)
+- [PII Redaction Before LLM Calls](https://github.com/ktirupati/policyaware/blob/main/docs/use-cases/pii-redaction-before-llm.md)
+- [LLM Token Budget And Cost Controls](https://github.com/ktirupati/policyaware/blob/main/docs/use-cases/llm-token-budget-cost-controls.md)
+- [LLM Audit Logging And OpenTelemetry](https://github.com/ktirupati/policyaware/blob/main/docs/use-cases/llm-audit-logging-opentelemetry.md)
 
 ## Repository Topics
 

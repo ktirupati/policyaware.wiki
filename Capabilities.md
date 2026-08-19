@@ -6,6 +6,8 @@ Unlike basic content filters that only check text strings, PolicyAware provides 
 
 Each capability guide includes copy/paste code, YAML examples, and API tables that show the important classes, methods, result fields, and policy fields.
 
+For problem-oriented guides, see [Use Cases](Use-Cases), including AI firewall for LLM agents, MCP tool permission gateway, policy-as-code for LLMs, centralized policy distribution, PII redaction, token budgets, and OpenTelemetry audit logging.
+
 ## Capability Map
 
 | Category | Capability | Primary APIs |
@@ -44,76 +46,76 @@ Each capability guide includes copy/paste code, YAML examples, and API tables th
 
 ## Capability Guides
 
-- [Data Protection](capabilities/data-protection.md)
-- [Ready-To-Use YAML Policies](capabilities/ready-to-use-yaml.md)
-- [YAML Policy Templates](yaml-policy-templates.md)
-- [Policy Enforcement](capabilities/policy-enforcement.md)
-- [Gateway Orchestration](capabilities/gateway-orchestration.md)
-- [Risk Classification](capabilities/risk-classification.md)
-- [Model Routing And Providers](capabilities/model-routing-providers.md)
-- [Provider Adapter Examples](provider-adapter-examples.md)
-- [Usage Modes](usage-modes.md)
-- [Enterprise Readiness](enterprise-readiness.md)
-- [Limitations And Scope](limitations.md)
-- [Security Model](security-model.md)
-- [Security Boundaries](security-boundaries.md)
-- [Examples Matrix](examples-matrix.md)
-- [Compatibility And Integration Status](compatibility.md)
-- [Tool Governance](capabilities/tool-governance.md)
-- [Evaluation](capabilities/evaluation.md)
-- [Audit And Observability](capabilities/audit-observability.md)
-- [ML-Assisted Signals](capabilities/ml-assisted-signals.md)
-- [Local Code Scan](local-code-scan.md)
-- [Guardrails Integrations](capabilities/guardrails-integrations.md)
-- [LangChain And LlamaIndex Callback Integrations](capabilities/integration-callbacks.md)
-- [LangGraph Integration](capabilities/langgraph-integration.md)
-- [Haystack Integration](capabilities/haystack-integration.md)
-- [Microsoft AGT-Style Interop](capabilities/microsoft-agt-interop.md)
-- [Integration Recommender](capabilities/integration-recommender.md)
-- [CLI Usability Commands](cli-usability.md)
-- [Policy Packs](policy-packs.md)
+- [Data Protection](Data-Protection)
+- [Ready-To-Use YAML Policies](Ready-To-Use-YAML)
+- [YAML Policy Templates](YAML-Policy-Templates)
+- [Policy Enforcement](Policy-Enforcement)
+- [Gateway Orchestration](Gateway-Orchestration)
+- [Risk Classification](Risk-Classification)
+- [Model Routing And Providers](Model-Routing-and-Providers)
+- [Provider Adapter Examples](Provider-Adapter-Examples)
+- [Usage Modes](Usage-Modes)
+- [Enterprise Readiness](Enterprise-Readiness)
+- [Limitations And Scope](Limitations-And-Scope)
+- [Security Model](Security-Model)
+- [Security Boundaries](Security-Boundaries)
+- [Examples Matrix](Examples-Matrix)
+- [Compatibility And Integration Status](Compatibility)
+- [Tool Governance](Tool-Governance)
+- [Evaluation](Evaluation)
+- [Audit And Observability](Audit-and-Observability)
+- [ML-Assisted Signals](ML-Assisted-Signals)
+- [Local Code Scan](Local-Code-Scan)
+- [Guardrails Integrations](Guardrails-Integrations)
+- [LangChain And LlamaIndex Callback Integrations](Framework-Callbacks)
+- [LangGraph Integration](LangGraph-Integration)
+- [Haystack Integration](Haystack-Integration)
+- [Microsoft AGT-Style Interop](Microsoft-AGT-Interop)
+- [Integration Recommender](Integration-Recommender)
+- [CLI Usability Commands](CLI-Usability)
+- [Policy Packs](Policy-Packs)
 - [Policy Composition](Policy-Composition)
-- [HTTP Sidecar Gateway](sidecar-http-gateway.md)
-- [Dynamic Policy Distribution](dynamic-policy-distribution.md)
-- [Stateful Session Governance](stateful-session-governance.md)
-- [Enterprise Hardening](enterprise-hardening.md)
-- [Policy Rollout And Trace Correlation](policy-rollout-and-trace-correlation.md)
-- [Observability Templates](observability-templates.md)
-- [Policy Contract Checks](policy-contract-checks.md)
-- [Integration Strategy](integrations-strategy.md)
-- [Lightweight Benchmarks](benchmarks.md)
+- [HTTP Sidecar Gateway](HTTP-Sidecar-Gateway)
+- [Dynamic Policy Distribution](Dynamic-Policy-Distribution)
+- [Stateful Session Governance](Stateful-Session-Governance)
+- [Enterprise Hardening](Enterprise-Hardening)
+- [Policy Rollout And Trace Correlation](Policy-Rollout-And-Trace-Correlation)
+- [Observability Templates](Observability-Templates)
+- [Policy Contract Checks](Policy-Contract-Checks)
+- [Integration Strategy](Integration-Strategy)
+- [Lightweight Benchmarks](Benchmarks)
 
 ## API Discovery Tables
 
 | Guide | API Tables Included |
 | --- | --- |
-| [Data Protection](capabilities/data-protection.md) | Main APIs, `DataFindings` result fields, policy fields |
-| [Policy Enforcement](capabilities/policy-enforcement.md) | Main APIs, `PolicyDecision` result fields, YAML policy context fields |
-| [Gateway Orchestration](capabilities/gateway-orchestration.md) | Main APIs, `GatewayRequest` fields, `GatewayResponse` fields |
-| [Risk Classification](capabilities/risk-classification.md) | Main APIs, `RiskAssessment` result fields, common risk inputs |
-| [Model Routing And Providers](capabilities/model-routing-providers.md) | Main APIs, `ModelCandidate` fields, `RouteDecision` result fields, provider names |
-| [Tool Governance](capabilities/tool-governance.md) | Main APIs, `ToolCallRequest` fields, `ToolDecision` result fields |
-| [Evaluation](capabilities/evaluation.md) | Main APIs, `EvalResult` fields, `EvalReport` fields, eval case YAML fields |
-| [Audit And Observability](capabilities/audit-observability.md) | Main APIs, `AuditTrace` fields, exporter APIs, blocked-action telemetry attributes |
-| [ML-Assisted Signals](capabilities/ml-assisted-signals.md) | Main APIs, `MLSignal` fields, YAML policy fields |
-| [Local Code Scan](local-code-scan.md) | Main APIs, `ScanFinding` fields, scan config YAML, CLI output formats |
-| [Guardrails Integrations](capabilities/guardrails-integrations.md) | Main APIs, `GuardrailResult` fields, optional extras, adapter examples |
-| [LangChain And LlamaIndex Callback Integrations](capabilities/integration-callbacks.md) | Main APIs, callback event methods, `PolicyAwareCallbackResult` fields, YAML example |
-| [LangGraph Integration](capabilities/langgraph-integration.md) | Main APIs, node/state guard examples, tool-call governance YAML |
-| [Haystack Integration](capabilities/haystack-integration.md) | Main APIs, RAG query guard, output evaluator, tool governance component, YAML example |
-| [Microsoft AGT-Style Interop](capabilities/microsoft-agt-interop.md) | Main APIs, evidence JSON fields, tool-governance YAML, agent evidence export example |
-| [Integration Recommender](capabilities/integration-recommender.md) | Main APIs, CLI examples, detected project signals, recommendation output schema |
-| [CLI Usability Commands](cli-usability.md) | Doctor checks, example runner, HTML recommendation report, conservative policy migration |
-| [Policy Packs](policy-packs.md) | Pack list/copy/show commands, included starter policies, Python API |
+| [Data Protection](Data-Protection) | Main APIs, `DataFindings` result fields, policy fields |
+| [Policy Enforcement](Policy-Enforcement) | Main APIs, `PolicyDecision` result fields, YAML policy context fields |
+| [Gateway Orchestration](Gateway-Orchestration) | Main APIs, `GatewayRequest` fields, `GatewayResponse` fields |
+| [Risk Classification](Risk-Classification) | Main APIs, `RiskAssessment` result fields, common risk inputs |
+| [Model Routing And Providers](Model-Routing-and-Providers) | Main APIs, `ModelCandidate` fields, `RouteDecision` result fields, provider names |
+| [Tool Governance](Tool-Governance) | Main APIs, `ToolCallRequest` fields, `ToolDecision` result fields |
+| [Evaluation](Evaluation) | Main APIs, `EvalResult` fields, `EvalReport` fields, eval case YAML fields |
+| [Audit And Observability](Audit-and-Observability) | Main APIs, `AuditTrace` fields, exporter APIs, blocked-action telemetry attributes |
+| [ML-Assisted Signals](ML-Assisted-Signals) | Main APIs, `MLSignal` fields, YAML policy fields |
+| [Local Code Scan](Local-Code-Scan) | Main APIs, `ScanFinding` fields, scan config YAML, CLI output formats |
+| [Guardrails Integrations](Guardrails-Integrations) | Main APIs, `GuardrailResult` fields, optional extras, adapter examples |
+| [LangChain And LlamaIndex Callback Integrations](Framework-Callbacks) | Main APIs, callback event methods, `PolicyAwareCallbackResult` fields, YAML example |
+| [LangGraph Integration](LangGraph-Integration) | Main APIs, node/state guard examples, tool-call governance YAML |
+| [Haystack Integration](Haystack-Integration) | Main APIs, RAG query guard, output evaluator, tool governance component, YAML example |
+| [Microsoft AGT-Style Interop](Microsoft-AGT-Interop) | Main APIs, evidence JSON fields, tool-governance YAML, agent evidence export example |
+| [Integration Recommender](Integration-Recommender) | Main APIs, CLI examples, detected project signals, recommendation output schema |
+| [CLI Usability Commands](CLI-Usability) | Doctor checks, example runner, HTML recommendation report, conservative policy migration |
+| [Policy Packs](Policy-Packs) | Pack list/copy/show commands, included starter policies, Python API |
 | [Policy Composition](Policy-Composition) | Hierarchical policy layers, deny-wins precedence, broadening exceptions, CLI and Python examples |
-| [HTTP Sidecar Gateway](sidecar-http-gateway.md) | Endpoints, curl examples, non-Python service pattern, structured rejection payloads |
-| [Security Boundaries](security-boundaries.md) | Embedded SDK vs authenticated sidecar/gateway deployment guidance |
-| [Dynamic Policy Distribution](dynamic-policy-distribution.md) | Central file, HTTP(S), S3, GCS, or ADLS Gen2 policy source, refresh interval, cache, and emergency revoke pattern |
-| [Stateful Session Governance](stateful-session-governance.md) | Cumulative leakage and repeated tool-call detection across a session |
-| [Enterprise Hardening](enterprise-hardening.md) | SQLite state, emergency revokes, checksum pinning, signed audit traces |
-| [Policy Rollout And Trace Correlation](policy-rollout-and-trace-correlation.md) | Shadow/canary rollout, parent trace/session IDs, dashboard |
-| [Observability Templates](observability-templates.md) | Grafana, Prometheus, OpenTelemetry, SIEM/GRC export pattern |
-| [Policy Contract Checks](policy-contract-checks.md) | Contract drift checks, naming conventions, CI gate examples |
+| [HTTP Sidecar Gateway](HTTP-Sidecar-Gateway) | Endpoints, curl examples, non-Python service pattern, structured rejection payloads |
+| [Security Boundaries](Security-Boundaries) | Embedded SDK vs authenticated sidecar/gateway deployment guidance |
+| [Dynamic Policy Distribution](Dynamic-Policy-Distribution) | Central file, HTTP(S), S3, GCS, or ADLS Gen2 policy source, refresh interval, cache, and emergency revoke pattern |
+| [Stateful Session Governance](Stateful-Session-Governance) | Cumulative leakage and repeated tool-call detection across a session |
+| [Enterprise Hardening](Enterprise-Hardening) | SQLite state, emergency revokes, checksum pinning, signed audit traces |
+| [Policy Rollout And Trace Correlation](Policy-Rollout-And-Trace-Correlation) | Shadow/canary rollout, parent trace/session IDs, dashboard |
+| [Observability Templates](Observability-Templates) | Grafana, Prometheus, OpenTelemetry, SIEM/GRC export pattern |
+| [Policy Contract Checks](Policy-Contract-Checks) | Contract drift checks, naming conventions, CI gate examples |
 
 ## Recommended Learning Path
 
