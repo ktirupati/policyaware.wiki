@@ -24,6 +24,9 @@ https://github.com/ktirupati/policyaware/blob/main/ROADMAP.md
 - Improve HTML report usability.
 - Add CI/CD examples.
 - Add RAG and MCP examples.
+- Add execution-plane hardening examples for secret minimization, short-lived credentials, sidecar isolation, dependency scanning, and sandboxed tool runtimes.
+- Add semantic governance examples using optional classifiers, guardrail adapters, golden datasets, and human review.
+- Add HITL approval orchestration examples with durable pending state, approver identity, timeout, escalation, and secure resume/terminate patterns.
 - Add tests for policy and scanner edge cases.
 
 ## Feedback

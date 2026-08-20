@@ -6,6 +6,8 @@ It scans source code, policy files, notebooks, infrastructure config, and data p
 
 It does not call models, does not call external services, and does not execute project code.
 
+It also works as an offline AI governance linter. Teams can run it locally or in CI/CD to block pull requests that introduce unvetted LLM calls, unmapped MCP tools, missing PII protection, unsafe agent loops, missing token budgets, weak audit coverage, or policy YAML mistakes before deployment.
+
 ## Install
 
 ```bash
@@ -48,6 +50,38 @@ Fail CI on high or critical findings:
 
 ```bash
 policyaware scan ./mylocalfolder --fail-on high
+```
+
+## Offline AI Governance Linter
+
+Use `policyaware scan` before runtime to catch structural governance gaps:
+
+- direct provider calls that bypass `Gateway.chat(...)`
+- MCP, function-calling, LangChain tool, or agent tool definitions without connector/action policy
+- hardcoded prompts with unsafe instructions or sensitive examples
+- PII, PHI, secrets, and sensitive data patterns
+- missing token, timeout, retry, and cost limits
+- YAML policy schema problems and missing deny-by-default behavior
+- missing audit, trace, evaluation, or routing coverage
+
+Minimal GitHub Actions gate:
+
+```yaml
+name: PolicyAware Scan
+
+on:
+  pull_request:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install policyaware
+      - run: policyaware scan . --format html,json,sarif,markdown --fail-on high
 ```
 
 ## What It Checks

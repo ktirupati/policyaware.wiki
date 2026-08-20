@@ -83,6 +83,7 @@ print(response.trace_id)
 ## Start Here
 
 - [Capabilities](Capabilities)
+- [Branding](https://github.com/ktirupati/policyaware/blob/main/docs/branding.md)
 - [Use Cases](Use-Cases)
 - [Copy-Paste Examples](Copy-Paste-Examples)
 - [Usage Modes](Usage-Modes)

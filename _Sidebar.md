@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Capabilities](Capabilities)
+- [Branding](https://github.com/ktirupati/policyaware/blob/main/docs/branding.md)
 - [Use Cases](Use-Cases)
 - [Copy-Paste Examples](Copy-Paste-Examples)
 - [Usage Modes](Usage-Modes)
