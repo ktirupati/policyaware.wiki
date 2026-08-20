@@ -84,6 +84,7 @@ print(response.trace_id)
 
 - [Capabilities](Capabilities)
 - [Branding](https://github.com/ktirupati/policyaware/blob/main/docs/branding.md)
+- [Coding-Agent Integrations](https://github.com/ktirupati/policyaware/tree/main/integrations)
 - [Use Cases](Use-Cases)
 - [Copy-Paste Examples](Copy-Paste-Examples)
 - [Usage Modes](Usage-Modes)
