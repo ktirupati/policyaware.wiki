@@ -23,6 +23,7 @@
 - [Policy Rollout And Trace Correlation](Policy-Rollout-And-Trace-Correlation)
 - [HTTP Sidecar Gateway](HTTP-Sidecar-Gateway)
 - [Observability Templates](Observability-Templates)
+- [Performance, Telemetry, And Visual Simulation](Performance-Telemetry-And-Visual-Simulation)
 - [Enterprise Readiness](Enterprise-Readiness)
 - [Limitations And Scope](Limitations-And-Scope)
 - [Security Model](Security-Model)

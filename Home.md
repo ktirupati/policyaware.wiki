@@ -29,6 +29,7 @@ Unlike basic content filters that only check text strings, PolicyAware provides 
 
 - Audit-ready traces with policy decisions, risk tiers, reason codes, model choices, evaluation scores, token estimates, and request/response snapshots.
 - Prometheus-style and OpenTelemetry-shaped exports for monitoring and compliance workflows.
+- Performance runtime diagnostics, semantic governance telemetry, and visual policy simulator reports for debugging policy decisions.
 - `policyaware scan` reports for PII, PHI, secrets, direct LLM calls, missing tool governance, weak routing controls, audit gaps, and configuration risks.
 - Adaptive governance helpers for policy suggestion, synthetic redaction, safe rewrite, plan preflight, and shadow AI scan signals.
 - Enterprise structural layers for jury consensus, retrieval-hook defense, tamper-evident audit chains, and token/cost/tool circuit breakers.
@@ -108,6 +109,7 @@ print(response.trace_id)
 - [Policy Rollout And Trace Correlation](Policy-Rollout-And-Trace-Correlation)
 - [HTTP Sidecar Gateway](HTTP-Sidecar-Gateway)
 - [Observability Templates](Observability-Templates)
+- [Performance, Telemetry, And Visual Simulation](Performance-Telemetry-And-Visual-Simulation)
 - [Enterprise Readiness](Enterprise-Readiness)
 - [Limitations And Scope](Limitations-And-Scope)
 - [Security Model](Security-Model)
@@ -136,6 +138,7 @@ print(response.trace_id)
 - [MCP Policy Proxy](MCP-Policy-Proxy)
 - [Evaluation](Evaluation)
 - [Audit and Observability](Audit-and-Observability)
+- [Performance, Telemetry, And Visual Simulation](Performance-Telemetry-And-Visual-Simulation)
 - [Guardrails Integrations](Guardrails-Integrations)
 - [LangChain And LlamaIndex Callback Integrations](Framework-Callbacks)
 - [LangGraph Integration](LangGraph-Integration)
