@@ -43,6 +43,7 @@ For problem-oriented guides, see [Use Cases](Use-Cases), including AI firewall f
 | Policy rollout and trace correlation | Shadow/canary candidate policies, parent trace IDs, session IDs, and governance dashboards | `PolicyRollout`, `GovernanceDashboard` |
 | Observability templates | Connect PolicyAware outputs to Grafana, Prometheus, OTel, SIEM, and GRC workflows | `examples/observability` |
 | Policy contract checks | Prevent drift between YAML tool policy and Python tool signatures | `PolicyContractChecker`, `policyaware contract check` |
+| Adaptive governance | Generate policies from scan findings, synthesize sensitive values, safely rewrite risky trajectories, preflight agent plans, and detect shadow AI patterns | `PolicySuggester`, `PlanPreflightChecker`, `DataProtectionEngine.synthesize`, `safe_rewrite` |
 
 ## Capability Guides
 
@@ -62,6 +63,7 @@ For problem-oriented guides, see [Use Cases](Use-Cases), including AI firewall f
 - [Examples Matrix](Examples-Matrix)
 - [Compatibility And Integration Status](Compatibility)
 - [Tool Governance](Tool-Governance)
+- [MCP Policy Proxy](MCP-Policy-Proxy)
 - [Evaluation](Evaluation)
 - [Audit And Observability](Audit-and-Observability)
 - [ML-Assisted Signals](ML-Assisted-Signals)
@@ -82,6 +84,9 @@ For problem-oriented guides, see [Use Cases](Use-Cases), including AI firewall f
 - [Policy Rollout And Trace Correlation](Policy-Rollout-And-Trace-Correlation)
 - [Observability Templates](Observability-Templates)
 - [Policy Contract Checks](Policy-Contract-Checks)
+- [Adaptive Governance](Adaptive-Governance)
+- [Enterprise Structural Layers](Enterprise-Structural-Layers)
+- [Edge And Policy Intelligence](Edge-And-Policy-Intelligence)
 - [Integration Strategy](Integration-Strategy)
 - [Lightweight Benchmarks](Benchmarks)
 
@@ -116,6 +121,7 @@ For problem-oriented guides, see [Use Cases](Use-Cases), including AI firewall f
 | [Policy Rollout And Trace Correlation](Policy-Rollout-And-Trace-Correlation) | Shadow/canary rollout, parent trace/session IDs, dashboard |
 | [Observability Templates](Observability-Templates) | Grafana, Prometheus, OpenTelemetry, SIEM/GRC export pattern |
 | [Policy Contract Checks](Policy-Contract-Checks) | Contract drift checks, naming conventions, CI gate examples |
+| [Adaptive Governance](Adaptive-Governance) | Policy suggestion, synthetic redaction, safe rewrite, plan preflight, and shadow AI scan examples |
 
 ## Recommended Learning Path
 

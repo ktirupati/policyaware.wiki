@@ -30,6 +30,10 @@ Unlike basic content filters that only check text strings, PolicyAware provides 
 - Audit-ready traces with policy decisions, risk tiers, reason codes, model choices, evaluation scores, token estimates, and request/response snapshots.
 - Prometheus-style and OpenTelemetry-shaped exports for monitoring and compliance workflows.
 - `policyaware scan` reports for PII, PHI, secrets, direct LLM calls, missing tool governance, weak routing controls, audit gaps, and configuration risks.
+- Adaptive governance helpers for policy suggestion, synthetic redaction, safe rewrite, plan preflight, and shadow AI scan signals.
+- Enterprise structural layers for jury consensus, retrieval-hook defense, tamper-evident audit chains, and token/cost/tool circuit breakers.
+- Edge and policy intelligence for air-gapped readiness, cross-framework policy translation, drift canaries, and fairness monitoring.
+- First-class MCP JSON-RPC policy proxy for connector/action isolation before MCP server execution.
 
 ## Install
 
@@ -94,6 +98,9 @@ print(response.trace_id)
 - [Policy Packs](Policy-Packs)
 - [Policy Composition](Policy-Composition)
 - [Policy Contract Checks](Policy-Contract-Checks)
+- [Adaptive Governance](Adaptive-Governance)
+- [Enterprise Structural Layers](Enterprise-Structural-Layers)
+- [Edge And Policy Intelligence](Edge-And-Policy-Intelligence)
 - [Security Boundaries](Security-Boundaries)
 - [Dynamic Policy Distribution](Dynamic-Policy-Distribution)
 - [Stateful Session Governance](Stateful-Session-Governance)
@@ -126,6 +133,7 @@ print(response.trace_id)
 - [Policy Composition](Policy-Composition)
 - [Model Routing and Providers](Model-Routing-and-Providers)
 - [Tool Governance](Tool-Governance)
+- [MCP Policy Proxy](MCP-Policy-Proxy)
 - [Evaluation](Evaluation)
 - [Audit and Observability](Audit-and-Observability)
 - [Guardrails Integrations](Guardrails-Integrations)
@@ -144,6 +152,9 @@ Scan a repository and generate governance reports for PII, PHI, secrets, direct 
 policyaware scan . --format html,json,sarif,markdown
 policyaware scan . --config examples/policyaware-scan.yaml --fail-on high
 policyaware scan . --diff --diff-base origin/main
+policyaware policy suggest . --out policyaware.generated.yaml
+policyaware plan check agent-plan.yaml --fail-on high
+policyaware protect synthesize "Email jane@example.com or call 212-555-7890"
 ```
 
 ## Articles
