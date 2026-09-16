@@ -8,6 +8,10 @@ Generate a NIST-aligned starter policy:
 
 ```bash
 policyaware init
+policyaware init --profile mcp --out mcp-policy.yaml
+policyaware init --profile rag --out rag-policy.yaml
+policyaware init --profile pii --out pii-policy.yaml
+policyaware init --profile agent --out agent-policy.yaml
 policyaware init --out config/policyaware.yaml
 policyaware init --out policyaware.yaml --force
 ```
@@ -16,6 +20,27 @@ Validate a YAML policy:
 
 ```bash
 policyaware policy validate examples/policies/basic.yaml
+```
+
+Summarize policy coverage and effect counts:
+
+```bash
+policyaware policy summarize policyaware.yaml
+policyaware policy summarize policyaware.yaml --json
+```
+
+Lint risky policy design beyond schema validation:
+
+```bash
+policyaware policy lint policyaware.yaml
+policyaware policy lint policyaware.yaml --fail-on high
+```
+
+Compare policy changes before review:
+
+```bash
+policyaware policy diff old-policy.yaml new-policy.yaml
+policyaware policy diff old-policy.yaml new-policy.yaml --fail-on-relaxed
 ```
 
 Check a hierarchical policy stack:
@@ -50,6 +75,28 @@ policyaware policy explain examples/policies/basic.yaml \
 
 ```bash
 policyaware risk classify "Summarize this patient diagnosis" --domain healthcare
+```
+
+## Data Protection Helpers
+
+Inspect sensitive-data categories without redacting the text:
+
+```bash
+policyaware protect inspect "Email jane@example.com or call 212-555-7890"
+policyaware protect inspect "Email jane@example.com" --json
+```
+
+Preview deterministic redaction:
+
+```bash
+policyaware protect redact "Email jane@example.com or call 212-555-7890"
+policyaware protect redact "Email jane@example.com" --json
+```
+
+Generate synthetic replacements that preserve useful formats:
+
+```bash
+policyaware protect synthesize "Email jane@example.com or call 212-555-7890"
 ```
 
 ## Tool Governance

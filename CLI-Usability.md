@@ -1,6 +1,32 @@
 # CLI Usability Commands
 
-PolicyAware includes commands that help developers diagnose their setup, discover examples, run examples, migrate policy files, and create integration recommendation reports.
+PolicyAware includes commands that help developers diagnose their setup, generate starter policies, discover examples, copy examples, inspect/redact sensitive text, summarize policies, lint risky policy design, compare policy files, migrate policy files, and create integration recommendation reports.
+
+## Starter Policy Profiles
+
+Generate a deny-by-default starter policy:
+
+```bash
+policyaware init
+policyaware init --profile baseline
+```
+
+Generate focused lightweight policies:
+
+```bash
+policyaware init --profile mcp --out mcp-policy.yaml
+policyaware init --profile rag --out rag-policy.yaml
+policyaware init --profile pii --out pii-policy.yaml
+policyaware init --profile agent --out agent-policy.yaml
+```
+
+Validate the generated file:
+
+```bash
+policyaware policy validate mcp-policy.yaml
+```
+
+Profiles are intentionally lightweight YAML templates. They do not install ML dependencies or call external services.
 
 ## Performance Diagnostics
 
@@ -16,7 +42,37 @@ The base install intentionally stays pure Python. This command gives platform
 teams a startup diagnostic they can capture in logs without adding heavy native
 dependencies.
 
+## Deterministic Test Harness
+
+Run seeded high-volume policy checks against a YAML file:
+
+```bash
+policyaware test-harness policyaware.yaml --requests 10000 --workers 16 --json
+```
+
+Standalone entry point:
+
+```bash
+policyaware-test-harness policyaware.yaml --requests 10000 --workers 16 --json
+```
+
+Use this in CI to catch YAML regressions, unexpected exceptions, and
+thread-safety issues before policy changes reach production.
+
 ## Visual Policy Simulator
+
+Launch the interactive local dashboard:
+
+```bash
+policyaware dashboard --policy examples/policies/basic.yaml --port 8765
+```
+
+Optional FastAPI/Uvicorn mode:
+
+```bash
+pip install "policyaware[dashboard]"
+policyaware dashboard --policy policyaware.yaml --fastapi
+```
 
 Generate a local HTML report explaining one policy decision:
 
@@ -71,6 +127,15 @@ policyaware examples run microsoft-agt-interop
 
 The runner only executes known bundled examples.
 
+Copy an example into your own workspace:
+
+```bash
+policyaware examples copy mcp-policy-proxy-demo ./policyaware-mcp-demo
+policyaware examples copy pii-redaction-policy ./pii-redaction-demo
+```
+
+Use `--force` only when you intentionally want to replace the destination folder.
+
 ## Adaptive Governance Helpers
 
 Generate a conservative policy from scan findings:
@@ -95,7 +160,21 @@ policyaware protect synthesize "Email jane@example.com or call 212-555-7890"
 policyaware protect synthesize "Email jane@example.com" --json
 ```
 
-Read more: [Adaptive Governance](adaptive-governance.md).
+Preview deterministic placeholder redaction:
+
+```bash
+policyaware protect redact "Email jane@example.com or call 212-555-7890"
+policyaware protect redact "Email jane@example.com" --json
+```
+
+Inspect sensitive-data categories without redacting the text:
+
+```bash
+policyaware protect inspect "Email jane@example.com or use token_abcd1234abcd1234"
+policyaware protect inspect "Email jane@example.com" --json
+```
+
+Read more: [Adaptive Governance](Adaptive-Governance).
 
 ## Enterprise Structural Layer Helpers
 
@@ -123,7 +202,7 @@ Verify a tamper-evident audit chain from local JSONL traces:
 policyaware audit verify-chain .policyaware/traces.jsonl --secret "$POLICYAWARE_AUDIT_SECRET" --out audit-chain.json
 ```
 
-Read more: [Enterprise Structural Layers](enterprise-structural-layers.md).
+Read more: [Enterprise Structural Layers](Enterprise-Structural-Layers).
 
 ## MCP Policy Proxy
 
@@ -143,7 +222,7 @@ policyaware mcp proxy examples/policies/tool-governance.yaml \
 
 The proxy can allow and sanitize the forwarded request, deny it with a JSON-RPC error, or return an approval-required error for sensitive actions.
 
-Read more: [MCP Policy Proxy](mcp-policy-proxy.md).
+Read more: [MCP Policy Proxy](MCP-Policy-Proxy).
 
 ## Edge And Policy Intelligence Helpers
 
@@ -171,7 +250,7 @@ Check decision distribution fairness signals:
 policyaware fairness check decisions.jsonl --attribute group --positive-outcomes approved,selected --threshold 0.2
 ```
 
-Read more: [Edge And Policy Intelligence](edge-policy-intelligence.md).
+Read more: [Edge And Policy Intelligence](Edge-And-Policy-Intelligence).
 
 ## Integration Recommendation HTML
 
@@ -192,6 +271,33 @@ policyaware integrations recommend . \
 ```
 
 ## Policy Migration
+
+Summarize a policy for reviewers:
+
+```bash
+policyaware policy summarize policyaware.yaml
+policyaware policy summarize policyaware.yaml --json
+```
+
+Lint risky policy design beyond schema validation:
+
+```bash
+policyaware policy lint policyaware.yaml
+policyaware policy lint policyaware.yaml --json
+policyaware policy lint policyaware.yaml --fail-on high
+```
+
+`policy lint` warns about patterns such as `default: allow`, missing explicit secret-deny rules, missing PII redaction, missing approval gates, missing budget controls, and broad allow rules.
+
+Compare policy changes before review or deployment:
+
+```bash
+policyaware policy diff old-policy.yaml new-policy.yaml
+policyaware policy diff old-policy.yaml new-policy.yaml --json
+policyaware policy diff old-policy.yaml new-policy.yaml --fail-on-relaxed
+```
+
+`--fail-on-relaxed` is useful in CI because it exits non-zero when a policy changes from `default: deny` to `default: allow` or removes an explicit deny rule.
 
 Conservatively annotate a policy for a target schema version:
 
