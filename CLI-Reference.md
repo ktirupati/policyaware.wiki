@@ -36,6 +36,29 @@ policyaware policy lint policyaware.yaml
 policyaware policy lint policyaware.yaml --fail-on high
 ```
 
+Run a one-command validation, lint, summary, and readiness rollup:
+
+```bash
+policyaware policy doctor policyaware.yaml
+policyaware policy doctor policyaware.yaml --json
+policyaware policy doctor policyaware.yaml --fail-on high
+```
+
+Run a lightweight production-readiness checklist:
+
+```bash
+policyaware policy checklist policyaware.yaml
+policyaware policy checklist policyaware.yaml --json
+policyaware policy checklist policyaware.yaml --fail-on high
+```
+
+Normalize YAML for clean policy-as-code diffs:
+
+```bash
+policyaware policy normalize policyaware.yaml --out policyaware.normalized.yaml
+policyaware policy normalize policyaware.yaml --in-place
+```
+
 Compare policy changes before review:
 
 ```bash
