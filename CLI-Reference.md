@@ -4,6 +4,13 @@ The `policyaware` CLI helps developers test policies, explain decisions, classif
 
 ## Policy Commands
 
+Run a zero-config policy doctor demo:
+
+```bash
+policyaware demo doctor
+policyaware demo doctor --json
+```
+
 Generate a NIST-aligned starter policy:
 
 ```bash
