@@ -2,11 +2,19 @@
 
 The `policyaware` CLI helps developers test policies, explain decisions, classify risk, validate tool governance, run evals, and inspect audit data.
 
+## Version
+
+```bash
+policyaware --version
+```
+
 ## Policy Commands
 
 Run a zero-config policy doctor demo:
 
 ```bash
+policyaware quickstart
+policyaware quickstart --json
 policyaware demo doctor
 policyaware demo doctor --json
 ```
@@ -27,6 +35,7 @@ Validate a YAML policy:
 
 ```bash
 policyaware policy validate examples/policies/basic.yaml
+policyaware policy validate examples/policies/basic.yaml --json
 ```
 
 Summarize policy coverage and effect counts:
