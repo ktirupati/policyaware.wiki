@@ -30,9 +30,11 @@ Validate the generated file:
 
 ```bash
 policyaware policy validate mcp-policy.yaml
+policyaware policy validate mcp-policy.yaml --strict
+policyaware policy validate mcp-policy.yaml --strict --format github
 ```
 
-Profiles are intentionally lightweight YAML templates. They do not install ML dependencies or call external services.
+Use `--strict` when CI should fail on high-severity policy posture findings after schema validation. Use `--format github` in GitHub Actions to emit native `::error` annotations. Profiles are intentionally lightweight YAML templates. They do not install ML dependencies or call external services.
 
 ## Performance Diagnostics
 
@@ -121,6 +123,7 @@ Run a zero-config policy doctor demo:
 ```bash
 policyaware quickstart
 policyaware quickstart --json
+policyaware quickstart --no-write
 policyaware demo doctor
 policyaware demo doctor --json
 policyaware demo doctor --out .policyaware/demo/policyaware.demo.yaml --force
@@ -132,6 +135,7 @@ List examples:
 
 ```bash
 policyaware examples list
+policyaware examples list --compact
 policyaware examples list --json
 ```
 
@@ -162,6 +166,7 @@ Generate a conservative policy from scan findings:
 policyaware policy suggest . --out policyaware.generated.yaml
 policyaware policy validate policyaware.generated.yaml
 policyaware policy validate policyaware.generated.yaml --json
+policyaware policy validate policyaware.generated.yaml --strict --format github
 ```
 
 Preflight a proposed multi-step agent plan before real model or tool execution:

@@ -4,6 +4,8 @@ PolicyAware can track cumulative behavior across a conversation, user session, o
 
 This helps detect slow exfiltration patterns where each individual request looks harmless, but the session gradually accumulates sensitive data or repeated tool activity.
 
+This is threshold-based session governance, not semantic conversation understanding. The application must pass a stable session identifier and invoke PolicyAware on the requests and tool actions to be governed. PolicyAware does not automatically infer gradual topic drift, model arbitrary dialogue branches, or replace a conversation orchestration framework. See [Capabilities And Boundaries](Capabilities-and-Boundaries).
+
 ## Enable In The Sidecar
 
 ```bash

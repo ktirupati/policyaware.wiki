@@ -4,6 +4,23 @@
 
 Audit captures evidence for policy decisions and runtime behavior.
 
+These records document what PolicyAware observed and decided. They are technical evidence for downstream review, not immutable proof, legal conclusions, or a complete audit program. Configure access control, integrity protection, export, and retention in the deployment that stores them.
+
+Audit bundles and traces are not automatically cross-walked to NIST AI RMF, ISO/IEC 42001, or EU AI Act controls, and they are not a formal compliance assessment. Teams must define and review their own control mappings, evidence sufficiency, retention, and legal interpretation. PolicyAware does not certify that an organization is compliant. See [Capabilities And Boundaries](Capabilities-and-Boundaries).
+
+Decisions from `PolicyEngine`, `ToolPolicyEngine`, and `EmergencyRevokeList` carry policy ID, optional human-managed `policy_version`, schema version, and a SHA-256 fingerprint of canonical configuration. Audit traces preserve these fields when the recorded decision came from one of those engines. Session-threshold decisions may not have a policy fingerprint. The fingerprint identifies content; it is not a digital signature or approval proof.
+
+Print the same provenance from the CLI for CI or deployment records:
+
+```bash
+policyaware policy fingerprint policyaware.yaml --json
+policyaware policy fingerprint policyaware.yaml --expected-sha256 <approved-sha256> --json
+```
+
+The command validates the policy before emitting its fingerprint. When an expected hash is supplied, a mismatch returns a nonzero exit code and `matches_expected: false` in JSON, suitable for CI gating.
+
+PolicyAware's observability features focus on governance events and policy evidence. They do not replace a dedicated LLM observability platform for detailed trace exploration, experiment comparison, production quality analytics, cohort analysis, or drift diagnosis. Export or correlate PolicyAware traces with the observability stack already used by your team when those capabilities are needed.
+
 It records:
 
 - trace ID
@@ -41,11 +58,27 @@ from policyaware import (
 | `logger.read_traces()` | method | Reads stored traces. |
 | `logger.find_trace(trace_id)` | method | Finds one trace by ID. |
 | `TraceViewer().write_html(...)` | method | Generates a local HTML trace viewer. |
-| `AuditBundleWriter().write(...)` | method | Generates compliance evidence artifacts for a trace. |
+| `AuditBundleWriter().write(...)` | method | Generates technical audit evidence artifacts for downstream governance review; it does not map them to regulatory controls. |
 | `PrometheusExporter` | class | Exports trace metrics in Prometheus format. |
 | `OpenTelemetryJsonExporter` | class | Exports OpenTelemetry-shaped JSON from traces. |
 | `RuntimeTelemetryCollector` | class | Records live request and tool-governance metrics for runtime dashboards. |
 | `RuntimeTelemetryCollector.record_governance_event(...)` | method | Records advanced governance events such as jury vetoes, trajectory mutation, synthetic redaction, retrieval sanitization, and circuit-breaker pauses. |
+
+## Snapshot Privacy
+
+Audit snapshots default to `full` for backward compatibility and may include prompts, outputs, context, metadata, and tool arguments. Set `snapshot_mode="metadata"` to omit these arbitrary payloads while preserving a request ID and compact policy-decision snapshot:
+
+```python
+from policyaware import AuditLogger, Gateway, SQLiteAuditLogger
+
+gateway = Gateway.from_policy_file("policyaware.yaml")
+gateway.audit_logger = AuditLogger(".policyaware/traces.jsonl", snapshot_mode="metadata")
+
+# Or use SQLite with the same privacy mode.
+gateway.audit_logger = SQLiteAuditLogger(".policyaware/audit.db", snapshot_mode="metadata")
+```
+
+Metadata mode still stores trace-level identifiers such as tenant, app, user ID, and session ID when supplied. Prefer opaque identifiers and set access and retention controls. See [Capabilities And Boundaries](Capabilities-and-Boundaries).
 
 ## `AuditTrace` Fields
 

@@ -1,8 +1,10 @@
 # Dynamic Policy Distribution
 
-PolicyAware can load policies from a central file, HTTP(S) source, AWS S3, Google Cloud Storage, or ADLS Gen2 path, refresh on a TTL, cache the last known-good policy, and fail closed by default.
+PolicyAware can load policies from a central file, HTTP(S) source, AWS S3, Google Cloud Storage, or ADLS Gen2 path, refresh on a TTL, cache the last known-good policy, and fail closed by default. On a request, configured SDK instances and sidecars check whether the TTL has elapsed and fetch the source when needed. This is not background polling or a push-based central control server.
 
-This helps teams running many agents avoid waiting for every application deployment when compliance teams need to revoke or tighten permissions.
+For services already integrated with PolicyAware, a policy-only change can reach the running SDK or sidecar without rebuilding the application image. Initial integration, changed application logic, or changed routing still requires an application or deployment update.
+
+The sidecar exposes governance check endpoints. Applications must send requests to those endpoints and honor the decision; it does not transparently intercept model traffic or act as an OpenAI-compatible reverse proxy. The refresh TTL determines when a subsequent request triggers a fetch; this should not be described as an instantaneous fleet-wide revoke.
 
 For multi-layer enterprise stacks, combine dynamic policy distribution with
 [Policy Composition](Policy-Composition). Composition defines predictable

@@ -15,6 +15,7 @@ Run a zero-config policy doctor demo:
 ```bash
 policyaware quickstart
 policyaware quickstart --json
+policyaware quickstart --no-write
 policyaware demo doctor
 policyaware demo doctor --json
 ```
@@ -36,6 +37,8 @@ Validate a YAML policy:
 ```bash
 policyaware policy validate examples/policies/basic.yaml
 policyaware policy validate examples/policies/basic.yaml --json
+policyaware policy validate examples/policies/basic.yaml --strict
+policyaware policy validate examples/policies/basic.yaml --strict --format github
 ```
 
 Summarize policy coverage and effect counts:
@@ -44,6 +47,16 @@ Summarize policy coverage and effect counts:
 policyaware policy summarize policyaware.yaml
 policyaware policy summarize policyaware.yaml --json
 ```
+
+Print validated policy provenance for a release record or CI artifact:
+
+```bash
+policyaware policy fingerprint policyaware.yaml
+policyaware policy fingerprint policyaware.yaml --json
+policyaware policy fingerprint policyaware.yaml --expected-sha256 <approved-sha256> --json
+```
+
+The command validates the policy and reports its ID, optional revision, schema version, and canonical SHA-256. Formatting-only YAML changes do not change the fingerprint. `--expected-sha256` adds a CI check: JSON includes `matches_expected`, and a mismatch exits nonzero. A fingerprint identifies content but is not a signature or approval attestation.
 
 Lint risky policy design beyond schema validation:
 

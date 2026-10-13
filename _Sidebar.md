@@ -26,6 +26,7 @@
 - [Performance, Telemetry, And Visual Simulation](Performance-Telemetry-And-Visual-Simulation)
 - [Enterprise Readiness](Enterprise-Readiness)
 - [Limitations And Scope](Limitations-And-Scope)
+- [Capabilities And Boundaries](Capabilities-and-Boundaries)
 - [Security Model](Security-Model)
 - [Security Boundaries](Security-Boundaries)
 - [Examples Matrix](Examples-Matrix)

@@ -1,8 +1,12 @@
 # HTTP Sidecar Gateway
 
-PolicyAware is Python-first, but non-Python services can use it through a lightweight HTTP sidecar.
+PolicyAware is Python-first, but non-Python services can use it through a lightweight HTTP sidecar. Applications must call its governance endpoints and honor their decisions; the sidecar is not a transparent network interceptor or an OpenAI-compatible reverse proxy.
 
 The sidecar uses Python's standard library HTTP server and keeps the base install lightweight.
+
+The sidecar is not positioned as a high-throughput, multi-tenant, multi-region AI proxy. It does not provide transparent provider connection pooling or a fleet control plane. For those requirements, use a dedicated gateway and call PolicyAware for explicit governance checks where appropriate. Benchmark the complete path under expected concurrency before production rollout. See [Capabilities And Boundaries](Capabilities-and-Boundaries).
+
+For services already integrated with the sidecar, a policy-only update can be picked up from a shared remote source without rebuilding the application image. A request arriving after the configured TTL expires triggers the fetch; there is no background poller or push-based update. Operators still manage service discovery, authentication, availability, traffic routing, and the policy source.
 
 ## Start
 
