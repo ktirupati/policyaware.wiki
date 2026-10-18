@@ -58,6 +58,15 @@ policyaware policy fingerprint policyaware.yaml --expected-sha256 <approved-sha2
 
 The command validates the policy and reports its ID, optional revision, schema version, and canonical SHA-256. Formatting-only YAML changes do not change the fingerprint. `--expected-sha256` adds a CI check: JSON includes `matches_expected`, and a mismatch exits nonzero. A fingerprint identifies content but is not a signature or approval attestation.
 
+Store the approved provenance in a reviewable lockfile:
+
+```bash
+policyaware policy lock create policyaware.yaml --out policyaware.lock.json
+policyaware policy lock verify policyaware.yaml --lock-file policyaware.lock.json --json
+```
+
+Creation refuses to overwrite a lock unless `--force` is supplied. Verification validates the policy and exits nonzero on hash drift. The JSON lockfile is not signed; review and protect it like other policy source files.
+
 Lint risky policy design beyond schema validation:
 
 ```bash

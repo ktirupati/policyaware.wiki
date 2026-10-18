@@ -19,6 +19,15 @@ policyaware policy fingerprint policyaware.yaml --expected-sha256 <approved-sha2
 
 The command validates the policy before emitting its fingerprint. When an expected hash is supplied, a mismatch returns a nonzero exit code and `matches_expected: false` in JSON, suitable for CI gating.
 
+To keep the approved hash in the repository alongside the policy:
+
+```bash
+policyaware policy lock create policyaware.yaml --out policyaware.lock.json
+policyaware policy lock verify policyaware.yaml --lock-file policyaware.lock.json --json
+```
+
+The lockfile is reviewable metadata, not a signature or proof of approval.
+
 PolicyAware's observability features focus on governance events and policy evidence. They do not replace a dedicated LLM observability platform for detailed trace exploration, experiment comparison, production quality analytics, cohort analysis, or drift diagnosis. Export or correlate PolicyAware traces with the observability stack already used by your team when those capabilities are needed.
 
 It records:
