@@ -65,6 +65,17 @@ policyaware policy lock create policyaware.yaml --out policyaware.lock.json
 policyaware policy lock verify policyaware.yaml --lock-file policyaware.lock.json --json
 ```
 
+After an approved policy edit, explicitly refresh the existing lock and review both hashes:
+
+```bash
+policyaware policy lock update policyaware.yaml \
+  --lock-file policyaware.lock.json \
+  --force \
+  --json
+```
+
+`--force` is required. The command validates the lock and policy, then atomically refreshes the lock. JSON includes `previous_sha256`, `updated_sha256`, and `changed`.
+
 Creation refuses to overwrite a lock unless `--force` is supplied. Verification validates the policy and exits nonzero on hash drift. The JSON lockfile is not signed; review and protect it like other policy source files.
 
 Lint risky policy design beyond schema validation:

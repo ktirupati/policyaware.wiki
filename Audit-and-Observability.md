@@ -23,10 +23,11 @@ To keep the approved hash in the repository alongside the policy:
 
 ```bash
 policyaware policy lock create policyaware.yaml --out policyaware.lock.json
+policyaware policy lock update policyaware.yaml --lock-file policyaware.lock.json --force --json
 policyaware policy lock verify policyaware.yaml --lock-file policyaware.lock.json --json
 ```
 
-The lockfile is reviewable metadata, not a signature or proof of approval.
+Updating requires `--force` and reports the previous and updated fingerprints. The lockfile is reviewable metadata, not a signature or proof of approval.
 
 PolicyAware's observability features focus on governance events and policy evidence. They do not replace a dedicated LLM observability platform for detailed trace exploration, experiment comparison, production quality analytics, cohort analysis, or drift diagnosis. Export or correlate PolicyAware traces with the observability stack already used by your team when those capabilities are needed.
 
