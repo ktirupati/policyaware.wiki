@@ -115,6 +115,24 @@ policyaware policy diff old-policy.yaml new-policy.yaml
 policyaware policy diff old-policy.yaml new-policy.yaml --fail-on-relaxed
 ```
 
+Replay sanitized deterministic fixtures against baseline and candidate policies. The report shows changed outcomes and candidate rule fixture coverage:
+
+```bash
+policyaware policy replay \
+  examples/policy-impact-replay/baseline.yaml \
+  examples/policy-impact-replay/candidate.yaml \
+  --cases examples/policy-impact-replay/cases.json \
+  --html policy-impact-report.html
+
+policyaware policy replay baseline.yaml candidate.yaml \
+  --cases tests/policy-cases.json \
+  --fail-on-newly-allowed \
+  --fail-on-uncovered-rules \
+  --json
+```
+
+The fixture replay does not call a model and omits prompts/fixture values from reports. Rule coverage means a rule was reported as matched at least once; it is not condition coverage or a proof of policy correctness. See [Policy Change Impact Replay](Policy-Impact-Replay).
+
 Check a hierarchical policy stack:
 
 ```bash

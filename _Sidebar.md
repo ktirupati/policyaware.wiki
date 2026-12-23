@@ -13,6 +13,7 @@
 - [Policy Packs](Policy-Packs)
 - [Policy Composition](Policy-Composition)
 - [Policy Contract Checks](Policy-Contract-Checks)
+- [Policy Change Impact Replay](Policy-Impact-Replay)
 - [Adaptive Governance](Adaptive-Governance)
 - [Enterprise Structural Layers](Enterprise-Structural-Layers)
 - [Edge And Policy Intelligence](Edge-And-Policy-Intelligence)

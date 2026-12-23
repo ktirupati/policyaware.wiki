@@ -46,6 +46,7 @@ Each capability guide includes copy/paste code, YAML examples, and API tables th
 | Performance, telemetry, and simulation | Check runtime backend, emit semantic governance events, and generate visual policy simulator reports | `FastCoreRuntime`, `RuntimeTelemetryCollector`, `VisualPolicySimulator` |
 | Observability templates | Connect PolicyAware outputs to Grafana, Prometheus, OTel, SIEM, and GRC workflows | `examples/observability` |
 | Policy contract checks | Prevent drift between YAML tool policy and Python tool signatures | `PolicyContractChecker`, `policyaware contract check` |
+| Policy change impact replay | Compare baseline and candidate decisions using deterministic fixtures, show candidate rule fixture coverage, and gate newly allowed/uncovered rules in CI | `replay_policy_change`, `policyaware policy replay` |
 | Adaptive governance | Generate policies from scan findings, synthesize sensitive values, safely rewrite risky trajectories, preflight agent plans, and detect shadow AI patterns | `PolicySuggester`, `PlanPreflightChecker`, `DataProtectionEngine.synthesize`, `safe_rewrite` |
 | Enterprise structural layers | Add jury consensus, retrieval-hook defense, tamper-evident audit chains, and token/cost/tool circuit breakers | `JuryConsensusEngine`, `RetrievalGuard`, `TamperEvidentAuditChain`, `BudgetCircuitBreaker` |
 | Edge and policy intelligence | Check air-gapped readiness, translate policies across orchestrators, run drift canaries, and monitor fairness distributions | `AirGapReadinessChecker`, `PolicyTranslationEngine`, `DriftCanaryEngine`, `FairnessMonitor` |
@@ -93,6 +94,7 @@ Each capability guide includes copy/paste code, YAML examples, and API tables th
 - [Observability Templates](observability-templates.md)
 - [Performance, Telemetry, And Visual Simulation](performance-observability-simulator.md)
 - [Policy Contract Checks](policy-contract-checks.md)
+- [Policy Change Impact Replay](Policy-Impact-Replay)
 - [Adaptive Governance](adaptive-governance.md)
 - [Enterprise Structural Layers](enterprise-structural-layers.md)
 - [Edge And Policy Intelligence](edge-policy-intelligence.md)

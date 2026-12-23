@@ -352,6 +352,16 @@ policyaware policy diff old-policy.yaml new-policy.yaml --fail-on-relaxed
 
 `--fail-on-relaxed` is useful in CI because it exits non-zero when a policy changes from `default: deny` to `default: allow` or removes an explicit deny rule.
 
+Replay a case suite under both the current and candidate policy:
+
+```bash
+policyaware policy replay baseline.yaml candidate.yaml \
+  --cases tests/policy-cases.json \
+  --html artifacts/policy-impact.html
+```
+
+Use `--fail-on-newly-allowed` to reject cases that change from denied/approval-required to allowed, or `--fail-on-uncovered-rules` to reject candidate rules that no fixture exercises. Coverage is a simple matched-rule count, not a security guarantee. See [Policy Change Impact Replay](Policy-Impact-Replay) for the complete fixture format and limitations.
+
 Conservatively annotate a policy for a target schema version:
 
 ```bash
